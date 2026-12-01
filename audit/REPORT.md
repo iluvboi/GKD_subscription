@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-11-30T06:26:13.231Z
-- 上游订阅 ID/版本：667 / v649
+- 检查时间：2026-12-01T14:30:12.592Z
+- 上游订阅 ID/版本：667 / v650
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 9 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 10 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -21,27 +21,28 @@
 | 指标 | 上游 | 清理版 |
 |---|---:|---:|
 | 应用数 | 1014 | 1008 |
-| 规则组 | 2524 | 2501 |
-| 规则总数 | 4002 | 3962 |
+| 规则组 | 2527 | 2501 |
+| 规则总数 | 4006 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
-| 跨组选择器条件相同候选 | 159 | 155 |
+| 跨组选择器条件相同候选 | 157 | 155 |
 
 ## 规则组与规则级差异（按稳定身份匹配）
 
 规则组优先按应用包名 + group.key 匹配；没有 key 时退回应用包名 + group.name。数组索引仅用于定位，不作为身份。这样可避免新增应用或规则组导致后续索引整体偏移而产生误报。
 
-- 上游有、清理版缺失的规则组：23
+- 上游有、清理版缺失的规则组：26
 - 清理版额外规则组：0
 - 规则组元数据变化：15
-- 存在规则内容变化的匹配组：16
+- 存在规则内容变化的匹配组：17
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：JavDB (xxx.pornhub.fuck) / 更新提示（app:xxx.pornhub.fuck|key:2，1 条规则）
 - 上游新增规则组：Luna (com.mt.luna) / 功能类-自动确认下载（app:com.mt.luna|key:1，1 条规则）
 - 上游新增规则组：QQ (com.tencent.mobileqq) / 局部广告-可能想认识的人（app:com.tencent.mobileqq|key:25，1 条规则）
 - 上游新增规则组：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-关闭[未验证应用]提示（app:com.miui.packageinstaller|key:20，1 条规则）
+- 上游新增规则组：哔哩哔哩 (tv.danmaku.bili) / 全屏广告-视频暂停时的广告（app:tv.danmaku.bili|key:35，1 条规则）
 - 上游新增规则组：测测 (com.xxwolo.cc5) / 权限提示-通知权限（app:com.xxwolo.cc5|key:0，2 条规则）
 - 上游新增规则组：测测 (com.xxwolo.cc5) / 全屏广告-小组件弹窗（app:com.xxwolo.cc5|key:1，1 条规则）
 - 上游新增规则组：测测 (com.xxwolo.cc5) / 局部广告-右下角浮窗（app:com.xxwolo.cc5|key:2，1 条规则）
@@ -51,9 +52,11 @@
 - 上游新增规则组：飞常准业内版 (com.feeyo.vz.pro.cdm) / 开屏广告（app:com.feeyo.vz.pro.cdm|key:1，2 条规则）
 - 上游新增规则组：京东 (com.jingdong.app.mall) / 功能类-自动进入[快速验证]（app:com.jingdong.app.mall|key:18，1 条规则）
 - 上游新增规则组：快对AI (com.kuaiduizuoye.scan) / 局部广告-讲解视频浮窗（app:com.kuaiduizuoye.scan|key:2，1 条规则）
+- 上游新增规则组：快手极速版 (com.kuaishou.nebula) / 功能类-[上滑]继续看短剧（app:com.kuaishou.nebula|key:11，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-小组件弹窗（app:com.sina.weibo|key:28，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-发现页弹窗（app:com.sina.weibo|key:29，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 其他-关闭关注提示（app:com.sina.weibo|key:30，2 条规则）
+- 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-连续签到弹窗（app:com.sina.weibo|key:31，1 条规则）
 - 上游新增规则组：小米服务框架 (com.xiaomi.xmsf) / 权限提示-b站申请通知权限（app:com.xiaomi.xmsf|key:1，1 条规则）
 - 上游新增规则组：雪球 (com.xueqiu.android) / 局部广告（app:com.xueqiu.android|key:4，5 条规则）
 - 上游新增规则组：雪球 (com.xueqiu.android) / 全屏广告-开通股票账户（app:com.xueqiu.android|key:5，1 条规则）
@@ -80,10 +83,11 @@
 - 规则变化：JavDB (xxx.pornhub.fuck) / 通知提示-公告弹窗；无 key 规则可能修改，字段变化[activityIds, exampleUrls, matches, snapshotUrls]
 - 规则变化：QQ (com.tencent.mobileqq) / 分段广告；key=0 字段变化[snapshotUrls]；key=50 字段变化[snapshotUrls]；key=100 字段变化[snapshotUrls]
 - 规则变化：豆瓣 (com.douban.frodo) / 开屏广告；key=4 字段变化[actionCdKey]；key=10 字段变化[actionCdKey, anyMatches, matches]；key=11 字段变化[anyMatches, matches]；key=12 字段变化[anyMatches, matches, snapshotUrls]；key=13 字段变化[anyMatches, matches]
+- 规则变化：番茄免费小说 (com.dragon.read) / 权限提示-通知权限；key=1 字段变化[matches, snapshotUrls]
 - 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复；清理版独有：(无 key/name)
 - 规则变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；key=0 字段变化[activityIds, matches]；key=1 字段变化[activityIds]；上游独有：key=2
-- 规则变化：淘宝 (com.taobao.taobao) / 全屏广告-弹窗广告；上游独有：key=6
+- 规则变化：淘宝 (com.taobao.taobao) / 全屏广告-弹窗广告；key=1 字段变化[matches, snapshotUrls]；上游独有：key=6
 - 规则变化：腾讯文档 (com.tencent.docs) / 开屏广告；key=0 字段变化[matches, snapshotUrls]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；key=2 字段变化[excludeSnapshotUrls, matches]；key=20 字段变化[forcedTime, matchRoot, matches]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；上游独有：key=0 / name=直接; key=1 / name=反射法；清理版独有：(无 key/name)
@@ -91,7 +95,7 @@
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-信息流广告；无 key 规则可能修改，字段变化[activityIds, exampleUrls, snapshotUrls]
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-评论区广告；无 key 规则可能修改，字段变化[exampleUrls, matches, snapshotUrls]
 - 规则变化：雪球 (com.xueqiu.android) / 全屏广告；上游独有：key=0 / name=首页; key=1 / name=小雪理财课；清理版独有：(无 key/name)
-- 规则变化：全局规则 / 开屏广告-全局；key=0 字段变化[anyMatches, snapshotUrls]
+- 规则变化：全局规则 / 开屏广告-全局；key=0 字段变化[anyMatches, snapshotUrls]；key=1 字段变化[anyMatches, snapshotUrls]；上游独有：key=2
 
 ## 完全重复规则对象候选
 
@@ -125,17 +129,17 @@
 
 比较字段：matches, anyMatches, allMatches, noneMatches, excludeMatches, activityIds, matchTime, preKeys, key。签名相同仅表示这些字段的值相同，不代表动作、规则组或实际 UI 行为相同。
 
-- 上游选择器候选总数：160
+- 上游选择器候选总数：158
 - 同一应用包名内候选：24
-- 不同应用包名之间候选：135
+- 不同应用包名之间候选：134
 - 同一规则组内候选：1
-- 跨规则组候选：159
+- 跨规则组候选：157
 
 ### 候选对中的规则级上下文差异字段（出现次数）
 
-- snapshotUrls：145
+- snapshotUrls：143
 - exampleUrls：78
-- fastQuery：40
+- fastQuery：39
 - excludeSnapshotUrls：24
 - action：20
 - excludeActivityIds：19
@@ -149,22 +153,19 @@
 
 ### 候选对中的规则组级上下文差异字段（出现次数）
 
-- key：102
-- name：57
-- desc：43
-- fastQuery：42
-- activityIds：32
+- key：101
+- name：56
+- desc：42
+- fastQuery：41
+- activityIds：31
 - priorityTime：27
-- actionMaximum：21
+- actionMaximum：20
 - resetMatch：16
 - matchTime：15
 - actionMaximumKey：13
 - matchRoot：3
-- forcedTime：3
+- forcedTime：2
 - actionDelay：2
-- actionCdKey：1
-- apps：1
-- disableIfAppGroupMatch：1
 
 - [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 开屏广告：$.apps[82].groups[0].rules[1] ↔ $.apps[83].groups[0].rules[1]；规则级差异：；组级差异：fastQuery
 - [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[13].groups[0].rules[0] ↔ $.apps[113].groups[0].rules[0]；规则级差异：action, fastQuery, snapshotUrls；组级差异：actionMaximumKey, fastQuery, key, priorityTime
@@ -202,7 +203,6 @@
 - [跨规则组] 抖音 (com.ss.android.ugc.aweme) / 功能类-自动开启[自动连播]：$.apps[295].groups[30].rules[2] ↔ $.apps[296].groups[12].rules[2]；规则级差异：snapshotUrls；组级差异：activityIds, desc, key
 - [跨规则组] Avmini (com.hongjing.avmini) / 全屏广告：$.apps[8].groups[1].rules[0] ↔ $.apps[306].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, name, snapshotUrls；组级差异：activityIds, fastQuery, name
 - [跨规则组] 番茄免费小说 (com.dragon.read) / 权限提示-通知权限：$.apps[312].groups[7].rules[0] ↔ $.apps[313].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：activityIds, key
-- [跨规则组] 番茄免费小说 (com.dragon.read) / 权限提示-通知权限：$.apps[312].groups[7].rules[1] ↔ $.apps[313].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：activityIds, key
 - [跨规则组] 番茄免费小说 (com.dragon.read) / 权限提示-通知权限：$.apps[312].groups[7].rules[2] ↔ $.apps[313].groups[0].rules[2]；规则级差异：snapshotUrls；组级差异：activityIds, key
 - [跨规则组] OmoFun (com.xifeng.fun) / 全屏广告-弹窗广告：$.apps[84].groups[0].rules[0] ↔ $.apps[316].groups[0].rules[0]；规则级差异：actionDelay, fastQuery, snapshotUrls；组级差异：desc, fastQuery, name
 - [跨规则组] 懂球帝 (com.dongqiudi.news) / 全屏广告-弹窗广告：$.apps[286].groups[3].rules[1] ↔ $.apps[317].groups[0].rules[1]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
@@ -286,7 +286,8 @@
 - [跨规则组] 刺猬猫阅读 (com.kuangxiangciweimao.novel) / 开屏广告：$.apps[256].groups[0].rules[2] ↔ $.apps[814].groups[0].rules[2]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
 - [跨规则组] 小猿搜题 (com.fenbi.android.solar) / 评价提示：$.apps[791].groups[0].rules[0] ↔ $.apps[816].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, desc, key, name
 - [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[202].groups[0].rules[0] ↔ $.apps[818].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
-…另有 40 项未展开
+- [跨规则组] 糖豆 (com.bokecc.dance) / 局部广告-信息流广告：$.apps[641].groups[3].rules[0] ↔ $.apps[819].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, key, matchTime, name, resetMatch
+…另有 38 项未展开
 
 ## 行为等价审查与安全结论
 
