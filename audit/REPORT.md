@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-02T20:17:48.478Z
-- 上游订阅 ID/版本：667 / v652
+- 检查时间：2026-12-03T23:55:29.599Z
+- 上游订阅 ID/版本：667 / v653
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 12 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 13 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -20,9 +20,9 @@
 
 | 指标 | 上游 | 清理版 |
 |---|---:|---:|
-| 应用数 | 1019 | 1008 |
-| 规则组 | 2534 | 2501 |
-| 规则总数 | 4016 | 3962 |
+| 应用数 | 1020 | 1008 |
+| 规则组 | 2536 | 2501 |
+| 规则总数 | 4024 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -32,10 +32,10 @@
 
 规则组优先按应用包名 + group.key 匹配；没有 key 时退回应用包名 + group.name。数组索引仅用于定位，不作为身份。这样可避免新增应用或规则组导致后续索引整体偏移而产生误报。
 
-- 上游有、清理版缺失的规则组：33
+- 上游有、清理版缺失的规则组：35
 - 清理版额外规则组：0
 - 规则组元数据变化：15
-- 存在规则内容变化的匹配组：19
+- 存在规则内容变化的匹配组：20
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -60,6 +60,7 @@
 - 上游新增规则组：京东 (com.jingdong.app.mall) / 功能类-自动进入[快速验证]（app:com.jingdong.app.mall|key:18，1 条规则）
 - 上游新增规则组：快对AI (com.kuaiduizuoye.scan) / 局部广告-讲解视频浮窗（app:com.kuaiduizuoye.scan|key:2，1 条规则）
 - 上游新增规则组：快手极速版 (com.kuaishou.nebula) / 功能类-[上滑]继续看短剧（app:com.kuaishou.nebula|key:11，1 条规则）
+- 上游新增规则组：软件包安装程序 (com.android.packageinstaller) / 功能类-确认[来历不明的应用]（app:com.android.packageinstaller|key:8，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-小组件弹窗（app:com.sina.weibo|key:28，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-发现页弹窗（app:com.sina.weibo|key:29，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 其他-关闭关注提示（app:com.sina.weibo|key:30，2 条规则）
@@ -69,6 +70,7 @@
 - 上游新增规则组：雪球 (com.xueqiu.android) / 全屏广告-开通股票账户（app:com.xueqiu.android|key:5，1 条规则）
 - 上游新增规则组：雪球 (com.xueqiu.android) / 功能类-自动点击[查看原图]（app:com.xueqiu.android|key:6，1 条规则）
 - 上游新增规则组：雪球 (com.xueqiu.android) / 其他-关闭关注Tip（app:com.xueqiu.android|key:7，1 条规则）
+- 上游新增规则组：云成绩 (com.wish.ycj) / 开屏广告（app:com.wish.ycj|key:1，5 条规则）
 - 上游新增规则组：UU远程 (com.netease.uuremote) / 更新提示（app:com.netease.uuremote|key:2，1 条规则）
 - 上游新增规则组：VIVO服务 (com.vivo.daemonService) / 功能类-自动关闭温度过低提示（app:com.vivo.daemonService|key:1，1 条规则）
 - 规则组配置变化：GitHub (com.github.android) / 功能类-自动批准授权验证；字段：fastQuery
@@ -89,9 +91,10 @@
 - 规则变化：GitHub (com.github.android) / 功能类-自动批准授权验证；key=0 字段变化[matchRoot, matches, name]；无 key 规则可能修改，字段变化[matches, name]
 - 规则变化：JavDB (xxx.pornhub.fuck) / 通知提示-公告弹窗；无 key 规则可能修改，字段变化[activityIds, exampleUrls, matches, snapshotUrls]
 - 规则变化：QQ (com.tencent.mobileqq) / 分段广告；key=0 字段变化[snapshotUrls]；key=50 字段变化[snapshotUrls]；key=100 字段变化[snapshotUrls]
+- 规则变化：抖音 (com.ss.android.ugc.aweme) / 全屏广告-小组件弹窗；无 key 规则可能修改，字段变化[snapshotUrls]
 - 规则变化：豆瓣 (com.douban.frodo) / 开屏广告；key=4 字段变化[actionCdKey]；key=10 字段变化[actionCdKey, anyMatches, matches]；key=11 字段变化[anyMatches, matches]；key=12 字段变化[anyMatches, matches, snapshotUrls]；key=13 字段变化[anyMatches, matches]
 - 规则变化：番茄免费小说 (com.dragon.read) / 权限提示-通知权限；key=1 字段变化[matches, snapshotUrls]
-- 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复；清理版独有：(无 key/name)
+- 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复; key=3 / name=③剧评详情-点击[展开n条回复]; key=4 / name=③点击[更多]展开长剧评；清理版独有：(无 key/name)
 - 规则变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；key=0 字段变化[activityIds, matches]；key=1 字段变化[activityIds]；上游独有：key=2
 - 规则变化：淘宝 (com.taobao.taobao) / 全屏广告-弹窗广告；key=1 字段变化[matches, snapshotUrls]；上游独有：key=6
@@ -129,10 +132,10 @@
 - [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[762].groups[11].rules[0] ↔ $.apps[762].groups[12].rules[0]；组上下文差异：desc, key, name
 - [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[762].groups[11].rules[0] ↔ $.apps[762].groups[13].rules[0]；组上下文差异：desc, key, name
 - [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[762].groups[11].rules[0] ↔ $.apps[762].groups[14].rules[0]；组上下文差异：desc, key, name
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[1011].groups[0].rules[0]；组上下文差异：key, priorityTime
-- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1014].groups[1].rules[0] ↔ $.apps[1014].groups[2].rules[0]；组上下文差异：activityIds, desc, key, name
-- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1014].groups[1].rules[1] ↔ $.apps[1014].groups[2].rules[1]；组上下文差异：activityIds, desc, key, name
-- [跨规则组] X浏览器 (com.mmbox.xbrowser) / 功能类-自动允许打开外部App：$.apps[1015].groups[0].rules[0] ↔ $.apps[1016].groups[0].rules[0]；组上下文差异：
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[1012].groups[0].rules[0]；组上下文差异：key, priorityTime
+- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1015].groups[1].rules[0] ↔ $.apps[1015].groups[2].rules[0]；组上下文差异：activityIds, desc, key, name
+- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1015].groups[1].rules[1] ↔ $.apps[1015].groups[2].rules[1]；组上下文差异：activityIds, desc, key, name
+- [跨规则组] X浏览器 (com.mmbox.xbrowser) / 功能类-自动允许打开外部App：$.apps[1016].groups[0].rules[0] ↔ $.apps[1017].groups[0].rules[0]；组上下文差异：
 
 ## 选择器条件字段完全相同候选
 
