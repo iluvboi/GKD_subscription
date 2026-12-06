@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-05T06:14:24.811Z
-- 上游订阅 ID/版本：667 / v654
+- 检查时间：2026-12-06T05:58:44.642Z
+- 上游订阅 ID/版本：667 / v655
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 14 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 15 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -22,7 +22,7 @@
 |---|---:|---:|
 | 应用数 | 1021 | 1008 |
 | 规则组 | 2539 | 2501 |
-| 规则总数 | 4031 | 3962 |
+| 规则总数 | 4033 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -34,8 +34,8 @@
 
 - 上游有、清理版缺失的规则组：38
 - 清理版额外规则组：0
-- 规则组元数据变化：17
-- 存在规则内容变化的匹配组：24
+- 规则组元数据变化：20
+- 存在规则内容变化的匹配组：28
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -81,6 +81,8 @@
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-安装来源不可信；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-无视风险继续安装；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-自动勾选[已了解此应用存在风险]；字段：enable
+- 规则组配置变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；字段：activityIds, desc, fastQuery, name
+- 规则组配置变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；字段：activityIds, fastQuery, name
 - 规则组配置变化：大麦 (cn.damai) / 开屏广告；字段：desc
 - 规则组配置变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；字段：actionCd, desc, fastQuery
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 功能类-[上滑]继续看短剧；字段：desc
@@ -92,13 +94,17 @@
 - 规则组配置变化：小红书 (com.xingin.xhs) / 权限提示-通知权限；字段：activityIds
 - 规则组配置变化：携程旅行 (ctrip.android.view) / 全屏广告-弹窗广告；字段：desc
 - 规则组配置变化：雪球 (com.xueqiu.android) / 全屏广告；字段：actionMaximum, fastQuery, matchTime, resetMatch
+- 规则组配置变化：一个木函 (com.One.WoodenLetter) / 评价提示；字段：desc
 - 规则组配置变化：全局规则 / 开屏广告-全局；字段：apps
 - 规则变化：GitHub (com.github.android) / 功能类-自动批准授权验证；key=0 字段变化[matchRoot, matches, name]；无 key 规则可能修改，字段变化[matches, name]
 - 规则变化：JavDB (xxx.pornhub.fuck) / 通知提示-公告弹窗；无 key 规则可能修改，字段变化[activityIds, exampleUrls, matches, snapshotUrls]
 - 规则变化：QQ (com.tencent.mobileqq) / 分段广告；key=0 字段变化[snapshotUrls]；key=50 字段变化[snapshotUrls]；key=100 字段变化[snapshotUrls]
-- 规则变化：抖音 (com.ss.android.ugc.aweme) / 权限提示-通知权限；无 key 规则可能修改，字段变化[activityIds, snapshotUrls]
+- 规则变化：安小家 (cn.luowice.anxiaojia) / 局部广告；key=3 字段变化[matches, snapshotUrls]
+- 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；上游独有：key=0; key=1；清理版独有：(无 key/name)
+- 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；上游独有：key=0 / name=①点击[展开]; key=1 / name=②坐标点击[展开]；清理版独有：(无 key/name)
+- 规则变化：抖音 (com.ss.android.ugc.aweme) / 权限提示-通知权限；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：抖音 (com.ss.android.ugc.aweme) / 全屏广告-小组件弹窗；无 key 规则可能修改，字段变化[snapshotUrls]
-- 规则变化：豆瓣 (com.douban.frodo) / 开屏广告；key=4 字段变化[actionCdKey]；key=10 字段变化[actionCdKey, anyMatches, matches]；key=11 字段变化[anyMatches, matches]；key=12 字段变化[anyMatches, matches, snapshotUrls]；key=13 字段变化[anyMatches, matches]
+- 规则变化：豆瓣 (com.douban.frodo) / 开屏广告；key=2 字段变化[excludeMatches, excludeSnapshotUrls]；key=4 字段变化[actionCdKey]；key=10 字段变化[actionCdKey, anyMatches, matches]；key=11 字段变化[anyMatches, matches]；key=12 字段变化[anyMatches, matches, snapshotUrls]；key=13 字段变化[anyMatches, matches]
 - 规则变化：番茄免费小说 (com.dragon.read) / 全屏广告；上游独有：key=9 / name=金币奖励弹窗
 - 规则变化：番茄免费小说 (com.dragon.read) / 权限提示-通知权限；key=1 字段变化[matches, snapshotUrls]
 - 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复; key=3 / name=③剧评详情-点击[展开n条回复]; key=4 / name=③点击[更多]展开长剧评；清理版独有：(无 key/name)
@@ -113,6 +119,7 @@
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-信息流广告；无 key 规则可能修改，字段变化[activityIds, exampleUrls, snapshotUrls]
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-评论区广告；无 key 规则可能修改，字段变化[exampleUrls, matches, snapshotUrls]
 - 规则变化：雪球 (com.xueqiu.android) / 全屏广告；上游独有：key=0 / name=首页; key=1 / name=小雪理财课；清理版独有：(无 key/name)
+- 规则变化：一个木函 (com.One.WoodenLetter) / 评价提示；key=1 字段变化[exampleUrls, matches, snapshotUrls]
 - 规则变化：运动世界 (com.zjwh.android_wh_physicalfitness) / 全屏广告-弹窗广告；key=13 字段变化[matches, snapshotUrls]
 - 规则变化：X(推特) (com.twitter.android) / 分段广告-主页信息流广告；key=0 字段变化[exampleUrls, snapshotUrls]；key=2 字段变化[excludeSnapshotUrls, matches, snapshotUrls]；key=11 字段变化[matches, preKeys, snapshotUrls]；上游独有：key=3
 - 规则变化：X(推特) (com.twitter.android) / 功能类-自动显示可能的垃圾信息；上游独有：key=0; key=1；清理版独有：(无 key/name)
