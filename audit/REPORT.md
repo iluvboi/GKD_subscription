@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-07T06:27:25.108Z
-- 上游订阅 ID/版本：667 / v655
+- 检查时间：2026-12-08T09:57:26.844Z
+- 上游订阅 ID/版本：667 / v656
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 15 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 16 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -22,7 +22,7 @@
 |---|---:|---:|
 | 应用数 | 1021 | 1008 |
 | 规则组 | 2539 | 2501 |
-| 规则总数 | 4033 | 3962 |
+| 规则总数 | 4036 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -34,8 +34,8 @@
 
 - 上游有、清理版缺失的规则组：38
 - 清理版额外规则组：0
-- 规则组元数据变化：20
-- 存在规则内容变化的匹配组：28
+- 规则组元数据变化：21
+- 存在规则内容变化的匹配组：33
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -78,6 +78,7 @@
 - 上游新增规则组：VIVO服务 (com.vivo.daemonService) / 功能类-自动关闭温度过低提示（app:com.vivo.daemonService|key:1，1 条规则）
 - 规则组配置变化：GitHub (com.github.android) / 功能类-自动批准授权验证；字段：fastQuery
 - 规则组配置变化：QQ (com.tencent.mobileqq) / 分段广告；字段：activityIds
+- 规则组配置变化：YouTube (com.google.android.youtube) / 局部广告；字段：activityIds, fastQuery
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-安装来源不可信；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-无视风险继续安装；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-自动勾选[已了解此应用存在风险]；字段：enable
@@ -99,6 +100,9 @@
 - 规则变化：GitHub (com.github.android) / 功能类-自动批准授权验证；key=0 字段变化[matchRoot, matches, name]；无 key 规则可能修改，字段变化[matches, name]
 - 规则变化：JavDB (xxx.pornhub.fuck) / 通知提示-公告弹窗；无 key 规则可能修改，字段变化[activityIds, exampleUrls, matches, snapshotUrls]
 - 规则变化：QQ (com.tencent.mobileqq) / 分段广告；key=0 字段变化[snapshotUrls]；key=50 字段变化[snapshotUrls]；key=100 字段变化[snapshotUrls]
+- 规则变化：YouTube (com.google.android.youtube) / 全屏广告-会员广告；key=0 字段变化[matches, snapshotUrls]
+- 规则变化：YouTube (com.google.android.youtube) / 局部广告；上游独有：key=0; key=1；清理版独有：(无 key/name)
+- 规则变化：安小家 (cn.luowice.anxiaojia) / 全屏广告-弹窗广告；上游独有：key=14
 - 规则变化：安小家 (cn.luowice.anxiaojia) / 局部广告；key=3 字段变化[matches, snapshotUrls]
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；上游独有：key=0 / name=①点击[展开]; key=1 / name=②坐标点击[展开]；清理版独有：(无 key/name)
@@ -109,7 +113,9 @@
 - 规则变化：番茄免费小说 (com.dragon.read) / 权限提示-通知权限；key=1 字段变化[matches, snapshotUrls]
 - 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复; key=3 / name=③剧评详情-点击[展开n条回复]; key=4 / name=③点击[更多]展开长剧评；清理版独有：(无 key/name)
 - 规则变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；上游独有：key=0; key=1；清理版独有：(无 key/name)
+- 规则变化：京东 (com.jingdong.app.mall) / 权限提示-通知权限；key=0 字段变化[activityIds, matches, snapshotUrls]；key=1 字段变化[activityIds, matches, snapshotUrls]；上游独有：key=2
 - 规则变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；key=0 字段变化[activityIds, matches]；key=1 字段变化[activityIds]；上游独有：key=2
+- 规则变化：慢慢买 (com.manmanbuy.bijia) / 全屏广告-弹窗广告；无 key 规则可能修改，字段变化[excludeSnapshotUrls, matches]
 - 规则变化：淘宝 (com.taobao.taobao) / 全屏广告-弹窗广告；key=1 字段变化[matches, snapshotUrls]；上游独有：key=6
 - 规则变化：腾讯文档 (com.tencent.docs) / 开屏广告；key=0 字段变化[matches, snapshotUrls]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；key=2 字段变化[excludeSnapshotUrls, matches]；key=20 字段变化[forcedTime, matchRoot, matches]
