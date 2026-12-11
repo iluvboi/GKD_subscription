@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-10T13:12:01.785Z
-- 上游订阅 ID/版本：667 / v657
+- 检查时间：2026-12-11T13:50:30.187Z
+- 上游订阅 ID/版本：667 / v658
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 17 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 18 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -21,8 +21,8 @@
 | 指标 | 上游 | 清理版 |
 |---|---:|---:|
 | 应用数 | 1021 | 1008 |
-| 规则组 | 2539 | 2501 |
-| 规则总数 | 4036 | 3962 |
+| 规则组 | 2540 | 2501 |
+| 规则总数 | 4035 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -32,10 +32,10 @@
 
 规则组优先按应用包名 + group.key 匹配；没有 key 时退回应用包名 + group.name。数组索引仅用于定位，不作为身份。这样可避免新增应用或规则组导致后续索引整体偏移而产生误报。
 
-- 上游有、清理版缺失的规则组：38
+- 上游有、清理版缺失的规则组：39
 - 清理版额外规则组：0
-- 规则组元数据变化：21
-- 存在规则内容变化的匹配组：33
+- 规则组元数据变化：24
+- 存在规则内容变化的匹配组：36
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -62,6 +62,7 @@
 - 上游新增规则组：快对AI (com.kuaiduizuoye.scan) / 局部广告-讲解视频浮窗（app:com.kuaiduizuoye.scan|key:2，1 条规则）
 - 上游新增规则组：快手极速版 (com.kuaishou.nebula) / 功能类-[上滑]继续看短剧（app:com.kuaishou.nebula|key:11，1 条规则）
 - 上游新增规则组：软件包安装程序 (com.android.packageinstaller) / 功能类-确认[来历不明的应用]（app:com.android.packageinstaller|key:8，1 条规则）
+- 上游新增规则组：网易有道词典 (com.youdao.dict) / 功能类-自动[展开释义]（app:com.youdao.dict|key:11，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-小组件弹窗（app:com.sina.weibo|key:28，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-发现页弹窗（app:com.sina.weibo|key:29，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 其他-关闭关注提示（app:com.sina.weibo|key:30，2 条规则）
@@ -88,7 +89,10 @@
 - 规则组配置变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；字段：actionCd, desc, fastQuery
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 功能类-[上滑]继续看短剧；字段：desc
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；字段：actionMaximumKey, desc
+- 规则组配置变化：京东 (com.jingdong.app.mall) / 局部广告-悬浮广告；字段：activityIds, desc
 - 规则组配置变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；字段：activityIds, name
+- 规则组配置变化：网易有道词典 (com.youdao.dict) / 功能类-点击[显示释义]；字段：activityIds, name
+- 规则组配置变化：微信 (com.tencent.mm) / 功能类-网页版文件传输助手扫码自动授权；字段：actionMaximum, desc, fastQuery, matchTime
 - 规则组配置变化：系统升级(VIVO) (com.bbk.updater) / 更新提示；字段：desc, name
 - 规则组配置变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；字段：forcedTime
 - 规则组配置变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；字段：activityIds
@@ -113,11 +117,14 @@
 - 规则变化：番茄免费小说 (com.dragon.read) / 权限提示-通知权限；key=1 字段变化[matches, snapshotUrls]
 - 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复; key=3 / name=③剧评详情-点击[展开n条回复]; key=4 / name=③点击[更多]展开长剧评；清理版独有：(无 key/name)
 - 规则变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；上游独有：key=0; key=1；清理版独有：(无 key/name)
+- 规则变化：京东 (com.jingdong.app.mall) / 局部广告-悬浮广告；key=0 字段变化[activityIds, excludeSnapshotUrls, matches, snapshotUrls]；清理版独有：key=1; key=2
 - 规则变化：京东 (com.jingdong.app.mall) / 权限提示-通知权限；key=0 字段变化[activityIds, matches, snapshotUrls]；key=1 字段变化[activityIds, matches, snapshotUrls]；上游独有：key=2
 - 规则变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；key=0 字段变化[activityIds, matches]；key=1 字段变化[activityIds]；上游独有：key=2
 - 规则变化：慢慢买 (com.manmanbuy.bijia) / 全屏广告-弹窗广告；无 key 规则可能修改，字段变化[excludeSnapshotUrls, matches]
 - 规则变化：淘宝 (com.taobao.taobao) / 全屏广告-弹窗广告；key=1 字段变化[matches, snapshotUrls]；上游独有：key=6
 - 规则变化：腾讯文档 (com.tencent.docs) / 开屏广告；key=0 字段变化[matches, snapshotUrls]
+- 规则变化：网易有道词典 (com.youdao.dict) / 功能类-点击[显示释义]；无 key 规则可能修改，字段变化[activityIds, exampleUrls]
+- 规则变化：微信 (com.tencent.mm) / 功能类-网页版文件传输助手扫码自动授权；无 key 规则可能修改，字段变化[actionMaximum, activityIds, exampleUrls, fastQuery, matchTime, snapshotUrls]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；key=2 字段变化[excludeSnapshotUrls, matches]；key=20 字段变化[forcedTime, matchRoot, matches]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；上游独有：key=0 / name=直接; key=1 / name=反射法；清理版独有：(无 key/name)
 - 规则变化：小红书 (com.xingin.xhs) / 权限提示-通知权限；key=0 字段变化[activityIds, exampleUrls, name, snapshotUrls]；key=1 字段变化[exampleUrls, name]；上游独有：key=2 / name=全屏弹窗2
