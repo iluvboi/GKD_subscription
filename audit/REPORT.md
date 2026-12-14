@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-13T11:52:18.214Z
-- 上游订阅 ID/版本：667 / v661
+- 检查时间：2026-12-14T12:39:14.804Z
+- 上游订阅 ID/版本：667 / v662
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 21 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 22 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -22,7 +22,7 @@
 |---|---:|---:|
 | 应用数 | 1023 | 1008 |
 | 规则组 | 2544 | 2501 |
-| 规则总数 | 4040 | 3962 |
+| 规则总数 | 4042 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -34,8 +34,8 @@
 
 - 上游有、清理版缺失的规则组：43
 - 清理版额外规则组：0
-- 规则组元数据变化：24
-- 存在规则内容变化的匹配组：36
+- 规则组元数据变化：25
+- 存在规则内容变化的匹配组：38
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -101,6 +101,7 @@
 - 规则组配置变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；字段：forcedTime
 - 规则组配置变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；字段：activityIds
 - 规则组配置变化：小红书 (com.xingin.xhs) / 权限提示-通知权限；字段：activityIds
+- 规则组配置变化：小米商城 (com.xiaomi.shop) / 全屏广告-弹窗广告；字段：actionMaximum, matchTime, resetMatch
 - 规则组配置变化：携程旅行 (ctrip.android.view) / 全屏广告-弹窗广告；字段：desc
 - 规则组配置变化：雪球 (com.xueqiu.android) / 全屏广告；字段：actionMaximum, fastQuery, matchTime, resetMatch
 - 规则组配置变化：一个木函 (com.One.WoodenLetter) / 评价提示；字段：desc
@@ -114,6 +115,7 @@
 - 规则变化：安小家 (cn.luowice.anxiaojia) / 局部广告；key=3 字段变化[matches, snapshotUrls]
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；上游独有：key=0 / name=①点击[展开]; key=1 / name=②坐标点击[展开]；清理版独有：(无 key/name)
+- 规则变化：菜鸟 (com.cainiao.wireless) / 全屏广告-弹窗广告；上游独有：key=9
 - 规则变化：抖音 (com.ss.android.ugc.aweme) / 权限提示-通知权限；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：抖音 (com.ss.android.ugc.aweme) / 全屏广告-小组件弹窗；无 key 规则可能修改，字段变化[snapshotUrls]
 - 规则变化：豆瓣 (com.douban.frodo) / 开屏广告；key=2 字段变化[excludeMatches, excludeSnapshotUrls]；key=4 字段变化[actionCdKey]；key=10 字段变化[actionCdKey, anyMatches, matches]；key=11 字段变化[anyMatches, matches]；key=12 字段变化[anyMatches, matches, snapshotUrls]；key=13 字段变化[anyMatches, matches]
@@ -132,6 +134,7 @@
 - 规则变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；key=2 字段变化[excludeSnapshotUrls, matches]；key=20 字段变化[forcedTime, matchRoot, matches]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；上游独有：key=0 / name=直接; key=1 / name=反射法；清理版独有：(无 key/name)
 - 规则变化：小红书 (com.xingin.xhs) / 权限提示-通知权限；key=0 字段变化[activityIds, exampleUrls, name, snapshotUrls]；key=1 字段变化[exampleUrls, name]；上游独有：key=2 / name=全屏弹窗2
+- 规则变化：小米商城 (com.xiaomi.shop) / 全屏广告-弹窗广告；key=0 字段变化[actionMaximum, matchTime, resetMatch]；key=1 字段变化[actionMaximum, matchTime, resetMatch]；上游独有：key=2
 - 规则变化：携程旅行 (ctrip.android.view) / 全屏广告-弹窗广告；key=0 字段变化[activityIds, exampleUrls, matches, snapshotUrls]；清理版独有：key=1; key=2
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-信息流广告；无 key 规则可能修改，字段变化[activityIds, exampleUrls, snapshotUrls]
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-评论区广告；无 key 规则可能修改，字段变化[exampleUrls, matches, snapshotUrls]
