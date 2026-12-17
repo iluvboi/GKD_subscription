@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-16T11:06:39.315Z
-- 上游订阅 ID/版本：667 / v664
+- 检查时间：2026-12-17T04:46:33.231Z
+- 上游订阅 ID/版本：667 / v666
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 24 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 26 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -20,9 +20,9 @@
 
 | 指标 | 上游 | 清理版 |
 |---|---:|---:|
-| 应用数 | 1024 | 1008 |
-| 规则组 | 2551 | 2501 |
-| 规则总数 | 4051 | 3962 |
+| 应用数 | 1025 | 1008 |
+| 规则组 | 2557 | 2501 |
+| 规则总数 | 4059 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -32,10 +32,10 @@
 
 规则组优先按应用包名 + group.key 匹配；没有 key 时退回应用包名 + group.name。数组索引仅用于定位，不作为身份。这样可避免新增应用或规则组导致后续索引整体偏移而产生误报。
 
-- 上游有、清理版缺失的规则组：50
+- 上游有、清理版缺失的规则组：56
 - 清理版额外规则组：0
-- 规则组元数据变化：28
-- 存在规则内容变化的匹配组：46
+- 规则组元数据变化：30
+- 存在规则内容变化的匹配组：48
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -58,14 +58,17 @@
 - 上游新增规则组：刺猬猫阅读 (com.kuangxiangciweimao.novel) / 功能类-自动关闭看视频领奖励（app:com.kuangxiangciweimao.novel|key:4，1 条规则）
 - 上游新增规则组：抖省省 (com.ss.android.ugc.lifeservices) / 功能类-选择[继续支付]（app:com.ss.android.ugc.lifeservices|key:2，1 条规则）
 - 上游新增规则组：抖省省 (com.ss.android.ugc.lifeservices) / 功能类-自动[确认切换]支付方式（app:com.ss.android.ugc.lifeservices|key:3，1 条规则）
+- 上游新增规则组：抖省省 (com.ss.android.ugc.lifeservices) / 功能类-确认放弃绑卡支付（app:com.ss.android.ugc.lifeservices|key:4，1 条规则）
 - 上游新增规则组：豆包 (com.larus.nova) / 全屏广告（app:com.larus.nova|key:2，1 条规则）
 - 上游新增规则组：番茄免费小说 (com.dragon.read) / 功能类-自动[展开]简介（app:com.dragon.read|key:22，2 条规则）
 - 上游新增规则组：番茄小说 (com.dragon.read.oversea.gp) / 权限提示-通知权限（app:com.dragon.read.oversea.gp|key:1，3 条规则）
 - 上游新增规则组：飞常准业内版 (com.feeyo.vz.pro.cdm) / 开屏广告（app:com.feeyo.vz.pro.cdm|key:1，2 条规则）
 - 上游新增规则组：粉笔四六级 (com.fenbi.android.yingyu) / 功能类-每日自动[打卡]（app:com.fenbi.android.yingyu|key:1，1 条规则）
+- 上游新增规则组：红果免费漫剧 (com.kylin.read) / 功能类-[上滑]继续观看剧集（app:com.kylin.read|key:1，1 条规则）
 - 上游新增规则组：京东 (com.jingdong.app.mall) / 功能类-自动进入[快速验证]（app:com.jingdong.app.mall|key:18，1 条规则）
 - 上游新增规则组：快对AI (com.kuaiduizuoye.scan) / 局部广告-讲解视频浮窗（app:com.kuaiduizuoye.scan|key:2，1 条规则）
 - 上游新增规则组：快手极速版 (com.kuaishou.nebula) / 功能类-[上滑]继续看短剧（app:com.kuaishou.nebula|key:11，1 条规则）
+- 上游新增规则组：荣耀应用市场 (com.hihonor.appmarket) / 功能类-安装应用时自动[忽略]安全检测（app:com.hihonor.appmarket|key:6，2 条规则）
 - 上游新增规则组：软件包安装程序 (com.android.packageinstaller) / 功能类-确认[来历不明的应用]（app:com.android.packageinstaller|key:8，1 条规则）
 - 上游新增规则组：软件包安装程序 (com.android.packageinstaller) / 通知提示-VIVO-关闭超级守护弹窗（app:com.android.packageinstaller|key:9，1 条规则）
 - 上游新增规则组：网易有道词典 (com.youdao.dict) / 功能类-自动[展开释义]（app:com.youdao.dict|key:11，1 条规则）
@@ -73,11 +76,14 @@
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-发现页弹窗（app:com.sina.weibo|key:29，1 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 其他-关闭关注提示（app:com.sina.weibo|key:30，2 条规则）
 - 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-连续签到弹窗（app:com.sina.weibo|key:31，1 条规则）
+- 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-超话头衔收集瓶弹窗（app:com.sina.weibo|key:32，1 条规则）
+- 上游新增规则组：微博 (com.sina.weibo) / 全屏广告-优质博主推荐弹窗（app:com.sina.weibo|key:33，1 条规则）
 - 上游新增规则组：沃钱包 (com.unicom.wopay) / 全屏广告-弹窗广告（app:com.unicom.wopay|key:0，1 条规则）
 - 上游新增规则组：下厨房 (com.xiachufang) / 功能类-评论区自动展开更多回复（app:com.xiachufang|key:3，1 条规则）
 - 上游新增规则组：小红书 (com.xingin.xhs) / 评价提示-评论区满意度询问（app:com.xingin.xhs|key:21，1 条规则）
 - 上游新增规则组：小红书 (com.xingin.xhs) / 功能类-自动展开系统折叠评论（app:com.xingin.xhs|key:22，1 条规则）
 - 上游新增规则组：小米服务框架 (com.xiaomi.xmsf) / 权限提示-b站申请通知权限（app:com.xiaomi.xmsf|key:1，1 条规则）
+- 上游新增规则组：小米应用商店 (com.xiaomi.market) / 功能类-自动[展开]更新内容（app:com.xiaomi.market|key:17，1 条规则）
 - 上游新增规则组：雪球 (com.xueqiu.android) / 局部广告（app:com.xueqiu.android|key:4，5 条规则）
 - 上游新增规则组：雪球 (com.xueqiu.android) / 全屏广告-开通股票账户（app:com.xueqiu.android|key:5，1 条规则）
 - 上游新增规则组：雪球 (com.xueqiu.android) / 功能类-自动点击[查看原图]（app:com.xueqiu.android|key:6，1 条规则）
@@ -94,6 +100,7 @@
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-安装来源不可信；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-无视风险继续安装；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-自动勾选[已了解此应用存在风险]；字段：enable
+- 规则组配置变化：百度贴吧 (com.baidu.tieba) / 分段广告-信息流广告；字段：activityIds
 - 规则组配置变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；字段：activityIds, desc, fastQuery, name
 - 规则组配置变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；字段：activityIds, fastQuery, name
 - 规则组配置变化：大麦 (cn.damai) / 开屏广告；字段：desc
@@ -101,6 +108,7 @@
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 功能类-[上滑]继续看短剧；字段：desc
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；字段：actionMaximumKey, desc
 - 规则组配置变化：京东 (com.jingdong.app.mall) / 局部广告-悬浮广告；字段：activityIds, desc
+- 规则组配置变化：快对AI (com.kuaiduizuoye.scan) / 分段广告；字段：activityIds
 - 规则组配置变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；字段：activityIds, name
 - 规则组配置变化：拼多多 (com.xunmeng.pinduoduo) / 功能类-多多视频每日自动签到；字段：desc
 - 规则组配置变化：网易有道词典 (com.youdao.dict) / 功能类-点击[显示释义]；字段：activityIds, name
@@ -123,6 +131,7 @@
 - 规则变化：YouTube (com.google.android.youtube) / 局部广告；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：安小家 (cn.luowice.anxiaojia) / 全屏广告-弹窗广告；上游独有：key=14
 - 规则变化：安小家 (cn.luowice.anxiaojia) / 局部广告；key=3 字段变化[matches, snapshotUrls]
+- 规则变化：百度贴吧 (com.baidu.tieba) / 分段广告-信息流广告；key=50 字段变化[matches, snapshotUrls]
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 全屏广告-会员弹窗；key=4 字段变化[activityIds, exampleUrls, excludeSnapshotUrls, matches, snapshotUrls]；上游独有：key=3
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；上游独有：key=0 / name=①点击[展开]; key=1 / name=②坐标点击[展开]；清理版独有：(无 key/name)
@@ -131,12 +140,13 @@
 - 规则变化：抖音 (com.ss.android.ugc.aweme) / 权限提示-通知权限；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：抖音 (com.ss.android.ugc.aweme) / 全屏广告-小组件弹窗；无 key 规则可能修改，字段变化[snapshotUrls]
 - 规则变化：豆瓣 (com.douban.frodo) / 开屏广告；key=2 字段变化[excludeMatches, excludeSnapshotUrls]；key=4 字段变化[actionCdKey]；key=10 字段变化[actionCdKey, anyMatches, matches]；key=11 字段变化[anyMatches, matches]；key=12 字段变化[anyMatches, matches, snapshotUrls]；key=13 字段变化[anyMatches, matches]
-- 规则变化：番茄免费小说 (com.dragon.read) / 全屏广告；上游独有：key=9 / name=金币奖励弹窗
+- 规则变化：番茄免费小说 (com.dragon.read) / 全屏广告；上游独有：key=9 / name=金币奖励弹窗; key=10 / name=坐标点击[x]掉电商惊喜券
 - 规则变化：番茄免费小说 (com.dragon.read) / 权限提示-通知权限；key=1 字段变化[matches, snapshotUrls]
 - 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复; key=3 / name=③剧评详情-点击[展开n条回复]; key=4 / name=③点击[更多]展开长剧评；清理版独有：(无 key/name)
 - 规则变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：京东 (com.jingdong.app.mall) / 局部广告-悬浮广告；key=0 字段变化[activityIds, excludeSnapshotUrls, matches, snapshotUrls]；清理版独有：key=1; key=2
 - 规则变化：京东 (com.jingdong.app.mall) / 权限提示-通知权限；key=0 字段变化[activityIds, matches, snapshotUrls]；key=1 字段变化[activityIds, matches, snapshotUrls]；上游独有：key=2
+- 规则变化：快对AI (com.kuaiduizuoye.scan) / 分段广告；key=1 字段变化[matches, snapshotUrls]；key=20 字段变化[snapshotUrls]
 - 规则变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；key=0 字段变化[activityIds, matches]；key=1 字段变化[activityIds]；上游独有：key=2
 - 规则变化：慢慢买 (com.manmanbuy.bijia) / 全屏广告-弹窗广告；无 key 规则可能修改，字段变化[excludeSnapshotUrls, matches]
 - 规则变化：拼多多 (com.xunmeng.pinduoduo) / 功能类-多多视频每日自动签到；key=0 字段变化[exampleUrls, name]；key=1 字段变化[exampleUrls, matches, name, snapshotUrls]
@@ -175,21 +185,21 @@
 - [跨规则组] 哔哩哔哩 (tv.danmaku.bili) / 功能类-视频自动x1.5倍速(⚠️三选一)：$.apps[229].groups[23].rules[2] ↔ $.apps[229].groups[24].rules[2]；组上下文差异：desc, key, name
 - [跨规则组] 丁香园 (cn.dxy.idxyer) / 功能类-📋病例视频自动x0.8倍速(⚠️四选一)：$.apps[286].groups[9].rules[0] ↔ $.apps[286].groups[10].rules[0]；组上下文差异：desc, key, name
 - [跨规则组] 丁香园 (cn.dxy.idxyer) / 功能类-📋病例视频自动x0.8倍速(⚠️四选一)：$.apps[286].groups[9].rules[0] ↔ $.apps[286].groups[11].rules[0]；组上下文差异：desc, key, name
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[400].groups[0].rules[0]；组上下文差异：priorityTime
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[616].groups[0].rules[0]；组上下文差异：actionMaximumKey, desc, priorityTime
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[1] ↔ $.apps[744].groups[1].rules[1]；组上下文差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[2] ↔ $.apps[744].groups[1].rules[2]；组上下文差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[1] ↔ $.apps[744].groups[2].rules[1]；组上下文差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[2] ↔ $.apps[744].groups[2].rules[2]；组上下文差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许USB调试：$.apps[744].groups[3].rules[1] ↔ $.apps[744].groups[4].rules[1]；组上下文差异：desc, key, name
-- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[765].groups[11].rules[0] ↔ $.apps[765].groups[12].rules[0]；组上下文差异：desc, key, name
-- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[765].groups[11].rules[0] ↔ $.apps[765].groups[13].rules[0]；组上下文差异：desc, key, name
-- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[765].groups[11].rules[0] ↔ $.apps[765].groups[14].rules[0]；组上下文差异：desc, key, name
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[1004].groups[0].rules[0]；组上下文差异：key, priorityTime
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[1016].groups[0].rules[0]；组上下文差异：key, priorityTime
-- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1019].groups[1].rules[0] ↔ $.apps[1019].groups[2].rules[0]；组上下文差异：activityIds, desc, key, name
-- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1019].groups[1].rules[1] ↔ $.apps[1019].groups[2].rules[1]；组上下文差异：activityIds, desc, key, name
-- [跨规则组] X浏览器 (com.mmbox.xbrowser) / 功能类-自动允许打开外部App：$.apps[1020].groups[0].rules[0] ↔ $.apps[1021].groups[0].rules[0]；组上下文差异：
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[401].groups[0].rules[0]；组上下文差异：priorityTime
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[617].groups[0].rules[0]；组上下文差异：actionMaximumKey, desc, priorityTime
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[1] ↔ $.apps[745].groups[1].rules[1]；组上下文差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[2] ↔ $.apps[745].groups[1].rules[2]；组上下文差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[1] ↔ $.apps[745].groups[2].rules[1]；组上下文差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[2] ↔ $.apps[745].groups[2].rules[2]；组上下文差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许USB调试：$.apps[745].groups[3].rules[1] ↔ $.apps[745].groups[4].rules[1]；组上下文差异：desc, key, name
+- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[766].groups[11].rules[0] ↔ $.apps[766].groups[12].rules[0]；组上下文差异：desc, key, name
+- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[766].groups[11].rules[0] ↔ $.apps[766].groups[13].rules[0]；组上下文差异：desc, key, name
+- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x1.25⚠️五选一：$.apps[766].groups[11].rules[0] ↔ $.apps[766].groups[14].rules[0]；组上下文差异：desc, key, name
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[1005].groups[0].rules[0]；组上下文差异：key, priorityTime
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[1017].groups[0].rules[0]；组上下文差异：key, priorityTime
+- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1020].groups[1].rules[0] ↔ $.apps[1020].groups[2].rules[0]；组上下文差异：activityIds, desc, key, name
+- [跨规则组] X(推特) (com.twitter.android) / 分段广告-帖子详情页、搜索页信息流广告：$.apps[1020].groups[1].rules[1] ↔ $.apps[1020].groups[2].rules[1]；组上下文差异：activityIds, desc, key, name
+- [跨规则组] X浏览器 (com.mmbox.xbrowser) / 功能类-自动允许打开外部App：$.apps[1021].groups[0].rules[0] ↔ $.apps[1022].groups[0].rules[0]；组上下文差异：
 
 ## 选择器条件字段完全相同候选
 
@@ -280,79 +290,79 @@
 - [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[345].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：key, priorityTime
 - [跨规则组] 车e兴 (com.anshibo.activity) / 开屏广告：$.apps[249].groups[0].rules[0] ↔ $.apps[346].groups[0].rules[0]；规则级差异：exampleUrls, excludeSnapshotUrls, fastQuery, snapshotUrls；组级差异：fastQuery
 - [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[347].groups[0].rules[0]；规则级差异：action, snapshotUrls；组级差异：actionMaximumKey, priorityTime
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[388].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, fastQuery, snapshotUrls；组级差异：fastQuery
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[393].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[395].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, fastQuery, snapshotUrls；组级差异：fastQuery, key
-- [跨规则组] 华为视频 (com.huawei.himovie) / 开屏广告：$.apps[390].groups[0].rules[0] ↔ $.apps[396].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：actionMaximumKey
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[400].groups[0].rules[0]；规则级差异：；组级差异：priorityTime
-- [跨规则组] 大学搜题酱 (com.zmzx.college.search) / 分段广告-底部卡片广告：$.apps[270].groups[7].rules[1] ↔ $.apps[409].groups[0].rules[1]；规则级差异：name, snapshotUrls；组级差异：activityIds, desc, key, name
-- [跨规则组] 海尔智家 (com.haier.uhome.uplus) / 权限提示-通知权限：$.apps[362].groups[1].rules[1] ↔ $.apps[411].groups[1].rules[1]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, fastQuery, key, name
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[412].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：key
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[414].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[425].groups[0].rules[0]；规则级差异：excludeActivityIds, excludeSnapshotUrls, fastQuery, snapshotUrls；组级差异：fastQuery, key, priorityTime
-- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[425].groups[0].rules[1]；规则级差异：excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：actionMaximumKey
-- [跨规则组] 777影视 (com.changyou.app.qi) / 全屏广告-弹窗广告：$.apps[177].groups[0].rules[1] ↔ $.apps[443].groups[0].rules[1]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
-- [跨规则组] OMOFUN (com.ksf.yyx) / 全屏广告-插屏广告：$.apps[84].groups[2].rules[1] ↔ $.apps[446].groups[0].rules[2]；规则级差异：snapshotUrls；组级差异：key, name
-- [跨规则组] 看剧 (com.bx.game.dgg) / 全屏广告-弹窗广告：$.apps[446].groups[0].rules[3] ↔ $.apps[448].groups[0].rules[3]；规则级差异：actionDelay, fastQuery, name, snapshotUrls；组级差异：desc, fastQuery
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[453].groups[0].rules[0]；规则级差异：action, exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, fastQuery, key, priorityTime
-- [跨规则组] 安全服务/小米手机管家 (com.miui.securitycenter) / 功能类-高敏感权限自动确定：$.apps[196].groups[4].rules[1] ↔ $.apps[466].groups[0].rules[1]；规则级差异：exampleUrls, snapshotUrls；组级差异：actionMaximum, activityIds, desc, key, matchTime, name, resetMatch
-- [跨规则组] Avmini (com.hongjing.avmini) / 全屏广告：$.apps[9].groups[1].rules[0] ↔ $.apps[470].groups[0].rules[0]；规则级差异：exampleUrls, name, snapshotUrls；组级差异：activityIds, desc, key, name
-- [跨规则组] 懂球帝 (com.dongqiudi.news) / 全屏广告-数据页弹窗广告：$.apps[292].groups[4].rules[1] ↔ $.apps[471].groups[0].rules[2]；规则级差异：name, snapshotUrls；组级差异：actionMaximum, activityIds, key, name, resetMatch
-- [跨规则组] 刺猬猫阅读 (com.kuangxiangciweimao.novel) / 开屏广告：$.apps[262].groups[0].rules[2] ↔ $.apps[472].groups[0].rules[2]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
-- [跨规则组] 美团 (com.sankuai.meituan) / 局部广告-直播讲解悬浮窗：$.apps[503].groups[10].rules[0] ↔ $.apps[504].groups[2].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：key, name
-- [跨规则组] OmoFun (com.xifeng.fun) / 全屏广告-弹窗广告：$.apps[85].groups[0].rules[0] ↔ $.apps[520].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, matchTime, resetMatch
-- [跨规则组] 百度网盘-三星版本 (com.baidu.netdisk.samsung) / 全屏广告-弹窗广告：$.apps[215].groups[0].rules[0] ↔ $.apps[522].groups[2].rules[0]；规则级差异：fastQuery, name, snapshotUrls；组级差异：activityIds, desc, key, name
-- [跨规则组] Avmini (com.hongjing.avmini) / 全屏广告：$.apps[9].groups[1].rules[0] ↔ $.apps[528].groups[0].rules[0]；规则级差异：exampleUrls, name, snapshotUrls；组级差异：actionMaximum, activityIds, desc, matchTime, name
-- [跨规则组] 京东读书 (com.jd.app.reader) / 开屏广告：$.apps[427].groups[0].rules[0] ↔ $.apps[534].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：key
-- [跨规则组] OmoFun (com.xifeng.fun) / 全屏广告-弹窗广告：$.apps[85].groups[0].rules[0] ↔ $.apps[535].groups[1].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
-- [跨规则组] 大学搜题酱 (com.zmzx.college.search) / 分段广告-底部卡片广告：$.apps[270].groups[7].rules[1] ↔ $.apps[536].groups[7].rules[1]；规则级差异：snapshotUrls；组级差异：activityIds, desc, key, name
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[537].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
-- [跨规则组] 京东读书 (com.jd.app.reader) / 开屏广告：$.apps[427].groups[0].rules[0] ↔ $.apps[547].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：
-- [跨规则组] 番茄免费小说 (com.dragon.read) / 功能类-看广告自动领奖励：$.apps[318].groups[9].rules[3] ↔ $.apps[547].groups[3].rules[14]；规则级差异：name, snapshotUrls；组级差异：desc, key, name
-- [同一规则组] 汽水音乐 (com.luna.music) / 功能类-全自动看广告领VIP_单日：$.apps[547].groups[8].rules[8] ↔ $.apps[547].groups[8].rules[9]；规则级差异：actionMaximum, name, order, position；组级差异：
-- [跨规则组] (三星)应用商店 (com.sec.android.app.samsungapps) / 开屏广告：$.apps[157].groups[0].rules[0] ↔ $.apps[551].groups[0].rules[0]；规则级差异：action, exampleUrls, snapshotUrls；组级差异：
-- [跨规则组] 123云盘 (com.mfcloudcalculate.networkdisk) / 全屏广告：$.apps[165].groups[0].rules[5] ↔ $.apps[554].groups[1].rules[5]；规则级差异：exampleUrls, snapshotUrls；组级差异：key, name
-- [跨规则组] 解压专家 (com.fileunzip.zxwknight) / 全屏广告-弹窗广告：$.apps[418].groups[0].rules[1] ↔ $.apps[559].groups[0].rules[1]；规则级差异：name, snapshotUrls；组级差异：actionMaximum, activityIds, key, matchTime, resetMatch
-- [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 开屏广告：$.apps[83].groups[0].rules[0] ↔ $.apps[578].groups[0].rules[0]；规则级差异：fastQuery, snapshotUrls；组级差异：fastQuery
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[596].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[610].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：key
-- [跨规则组] Blued X (com.danlan.xiaolan) / 分段广告-卡片广告：$.apps[14].groups[1].rules[1] ↔ $.apps[611].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：activityIds, key
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[616].groups[0].rules[0]；规则级差异：；组级差异：actionMaximumKey, desc, priorityTime
-- [跨规则组] 水果派 (com.oneshareclap.malaysian) / 开屏广告：$.apps[626].groups[0].rules[0] ↔ $.apps[628].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, matchDelay, snapshotUrls；组级差异：fastQuery
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[636].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：forcedTime, priorityTime
-- [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 通知提示-公告弹窗：$.apps[83].groups[1].rules[0] ↔ $.apps[655].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：key
-- [跨规则组] 百度网盘-三星版本 (com.baidu.netdisk.samsung) / 全屏广告-弹窗广告：$.apps[215].groups[0].rules[0] ↔ $.apps[670].groups[1].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：activityIds, desc, fastQuery, key, name
-- [跨规则组] MyComic (com.qc.mycomic) / 开屏广告：$.apps[79].groups[0].rules[0] ↔ $.apps[686].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, fastQuery, key, matchTime, resetMatch
-- [跨规则组] 荣耀天气 (com.hihonor.android.totemweather) / 分段广告-卡片广告：$.apps[584].groups[1].rules[1] ↔ $.apps[696].groups[0].rules[1]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, key, name
-- [跨规则组] 百度贴吧 (com.baidu.tieba) / 开屏广告：$.apps[213].groups[0].rules[1] ↔ $.apps[707].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[389].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, fastQuery, snapshotUrls；组级差异：fastQuery
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[394].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[396].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, fastQuery, snapshotUrls；组级差异：fastQuery, key
+- [跨规则组] 华为视频 (com.huawei.himovie) / 开屏广告：$.apps[391].groups[0].rules[0] ↔ $.apps[397].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：actionMaximumKey
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[401].groups[0].rules[0]；规则级差异：；组级差异：priorityTime
+- [跨规则组] 大学搜题酱 (com.zmzx.college.search) / 分段广告-底部卡片广告：$.apps[270].groups[7].rules[1] ↔ $.apps[410].groups[0].rules[1]；规则级差异：name, snapshotUrls；组级差异：activityIds, desc, key, name
+- [跨规则组] 海尔智家 (com.haier.uhome.uplus) / 权限提示-通知权限：$.apps[362].groups[1].rules[1] ↔ $.apps[412].groups[1].rules[1]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, fastQuery, key, name
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[413].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：key
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[415].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[426].groups[0].rules[0]；规则级差异：excludeActivityIds, excludeSnapshotUrls, fastQuery, snapshotUrls；组级差异：fastQuery, key, priorityTime
+- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[426].groups[0].rules[1]；规则级差异：excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：actionMaximumKey
+- [跨规则组] 777影视 (com.changyou.app.qi) / 全屏广告-弹窗广告：$.apps[177].groups[0].rules[1] ↔ $.apps[444].groups[0].rules[1]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
+- [跨规则组] OMOFUN (com.ksf.yyx) / 全屏广告-插屏广告：$.apps[84].groups[2].rules[1] ↔ $.apps[447].groups[0].rules[2]；规则级差异：snapshotUrls；组级差异：key, name
+- [跨规则组] 看剧 (com.bx.game.dgg) / 全屏广告-弹窗广告：$.apps[447].groups[0].rules[3] ↔ $.apps[449].groups[0].rules[3]；规则级差异：actionDelay, fastQuery, name, snapshotUrls；组级差异：desc, fastQuery
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[454].groups[0].rules[0]；规则级差异：action, exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, fastQuery, key, priorityTime
+- [跨规则组] 安全服务/小米手机管家 (com.miui.securitycenter) / 功能类-高敏感权限自动确定：$.apps[196].groups[4].rules[1] ↔ $.apps[467].groups[0].rules[1]；规则级差异：exampleUrls, snapshotUrls；组级差异：actionMaximum, activityIds, desc, key, matchTime, name, resetMatch
+- [跨规则组] Avmini (com.hongjing.avmini) / 全屏广告：$.apps[9].groups[1].rules[0] ↔ $.apps[471].groups[0].rules[0]；规则级差异：exampleUrls, name, snapshotUrls；组级差异：activityIds, desc, key, name
+- [跨规则组] 懂球帝 (com.dongqiudi.news) / 全屏广告-数据页弹窗广告：$.apps[292].groups[4].rules[1] ↔ $.apps[472].groups[0].rules[2]；规则级差异：name, snapshotUrls；组级差异：actionMaximum, activityIds, key, name, resetMatch
+- [跨规则组] 刺猬猫阅读 (com.kuangxiangciweimao.novel) / 开屏广告：$.apps[262].groups[0].rules[2] ↔ $.apps[473].groups[0].rules[2]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
+- [跨规则组] 美团 (com.sankuai.meituan) / 局部广告-直播讲解悬浮窗：$.apps[504].groups[10].rules[0] ↔ $.apps[505].groups[2].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：key, name
+- [跨规则组] OmoFun (com.xifeng.fun) / 全屏广告-弹窗广告：$.apps[85].groups[0].rules[0] ↔ $.apps[521].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, matchTime, resetMatch
+- [跨规则组] 百度网盘-三星版本 (com.baidu.netdisk.samsung) / 全屏广告-弹窗广告：$.apps[215].groups[0].rules[0] ↔ $.apps[523].groups[2].rules[0]；规则级差异：fastQuery, name, snapshotUrls；组级差异：activityIds, desc, key, name
+- [跨规则组] Avmini (com.hongjing.avmini) / 全屏广告：$.apps[9].groups[1].rules[0] ↔ $.apps[529].groups[0].rules[0]；规则级差异：exampleUrls, name, snapshotUrls；组级差异：actionMaximum, activityIds, desc, matchTime, name
+- [跨规则组] 京东读书 (com.jd.app.reader) / 开屏广告：$.apps[428].groups[0].rules[0] ↔ $.apps[535].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：key
+- [跨规则组] OmoFun (com.xifeng.fun) / 全屏广告-弹窗广告：$.apps[85].groups[0].rules[0] ↔ $.apps[536].groups[1].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
+- [跨规则组] 大学搜题酱 (com.zmzx.college.search) / 分段广告-底部卡片广告：$.apps[270].groups[7].rules[1] ↔ $.apps[537].groups[7].rules[1]；规则级差异：snapshotUrls；组级差异：activityIds, desc, key, name
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[538].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
+- [跨规则组] 京东读书 (com.jd.app.reader) / 开屏广告：$.apps[428].groups[0].rules[0] ↔ $.apps[548].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：
+- [跨规则组] 番茄免费小说 (com.dragon.read) / 功能类-看广告自动领奖励：$.apps[318].groups[9].rules[3] ↔ $.apps[548].groups[3].rules[14]；规则级差异：name, snapshotUrls；组级差异：desc, key, name
+- [同一规则组] 汽水音乐 (com.luna.music) / 功能类-全自动看广告领VIP_单日：$.apps[548].groups[8].rules[8] ↔ $.apps[548].groups[8].rules[9]；规则级差异：actionMaximum, name, order, position；组级差异：
+- [跨规则组] (三星)应用商店 (com.sec.android.app.samsungapps) / 开屏广告：$.apps[157].groups[0].rules[0] ↔ $.apps[552].groups[0].rules[0]；规则级差异：action, exampleUrls, snapshotUrls；组级差异：
+- [跨规则组] 123云盘 (com.mfcloudcalculate.networkdisk) / 全屏广告：$.apps[165].groups[0].rules[5] ↔ $.apps[555].groups[1].rules[5]；规则级差异：exampleUrls, snapshotUrls；组级差异：key, name
+- [跨规则组] 解压专家 (com.fileunzip.zxwknight) / 全屏广告-弹窗广告：$.apps[419].groups[0].rules[1] ↔ $.apps[560].groups[0].rules[1]；规则级差异：name, snapshotUrls；组级差异：actionMaximum, activityIds, key, matchTime, resetMatch
+- [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 开屏广告：$.apps[83].groups[0].rules[0] ↔ $.apps[579].groups[0].rules[0]；规则级差异：fastQuery, snapshotUrls；组级差异：fastQuery
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[597].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[611].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：key
+- [跨规则组] Blued X (com.danlan.xiaolan) / 分段广告-卡片广告：$.apps[14].groups[1].rules[1] ↔ $.apps[612].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：activityIds, key
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[617].groups[0].rules[0]；规则级差异：；组级差异：actionMaximumKey, desc, priorityTime
+- [跨规则组] 水果派 (com.oneshareclap.malaysian) / 开屏广告：$.apps[627].groups[0].rules[0] ↔ $.apps[629].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, matchDelay, snapshotUrls；组级差异：fastQuery
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[637].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：forcedTime, priorityTime
+- [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 通知提示-公告弹窗：$.apps[83].groups[1].rules[0] ↔ $.apps[656].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：key
+- [跨规则组] 百度网盘-三星版本 (com.baidu.netdisk.samsung) / 全屏广告-弹窗广告：$.apps[215].groups[0].rules[0] ↔ $.apps[671].groups[1].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：activityIds, desc, fastQuery, key, name
+- [跨规则组] MyComic (com.qc.mycomic) / 开屏广告：$.apps[79].groups[0].rules[0] ↔ $.apps[687].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, fastQuery, key, matchTime, resetMatch
+- [跨规则组] 荣耀天气 (com.hihonor.android.totemweather) / 分段广告-卡片广告：$.apps[585].groups[1].rules[1] ↔ $.apps[697].groups[0].rules[1]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, key, name
 - [跨规则组] 百度贴吧 (com.baidu.tieba) / 开屏广告：$.apps[213].groups[0].rules[1] ↔ $.apps[708].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：
-- [跨规则组] 京东读书 (com.jd.app.reader) / 开屏广告：$.apps[427].groups[0].rules[2] ↔ $.apps[708].groups[0].rules[2]；规则级差异：exampleUrls, position, snapshotUrls；组级差异：
-- [跨规则组] 微博极速版 (com.sina.weibolite) / 分段广告-信息流广告：$.apps[714].groups[0].rules[0] ↔ $.apps[715].groups[1].rules[0]；规则级差异：name, snapshotUrls；组级差异：activityIds, desc, forcedTime, key, matchRoot
-- [跨规则组] 爱其意 (com.taitedi.hdd.ayi) / 全屏广告-弹窗广告：$.apps[184].groups[1].rules[0] ↔ $.apps[738].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：key
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[1] ↔ $.apps[744].groups[1].rules[1]；规则级差异：；组级差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[2] ↔ $.apps[744].groups[1].rules[2]；规则级差异：；组级差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[1] ↔ $.apps[744].groups[2].rules[1]；规则级差异：；组级差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[744].groups[0].rules[2] ↔ $.apps[744].groups[2].rules[2]；规则级差异：；组级差异：key, name
-- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许USB调试：$.apps[744].groups[3].rules[1] ↔ $.apps[744].groups[4].rules[1]；规则级差异：；组级差异：desc, key, name
-- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[746].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：actionMaximumKey, fastQuery
-- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[753].groups[0].rules[1]；规则级差异：fastQuery, snapshotUrls；组级差异：actionMaximumKey, key
-- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[765].groups[10].rules[0] ↔ $.apps[765].groups[11].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
-- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[765].groups[10].rules[0] ↔ $.apps[765].groups[12].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
-- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[765].groups[10].rules[0] ↔ $.apps[765].groups[13].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
-- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[765].groups[10].rules[0] ↔ $.apps[765].groups[14].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[779].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：priorityTime
-- [跨规则组] OmoFun (com.xifeng.fun) / 全屏广告-弹窗广告：$.apps[85].groups[0].rules[0] ↔ $.apps[788].groups[0].rules[0]；规则级差异：fastQuery, name, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, matchTime, resetMatch
-- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[800].groups[0].rules[1]；规则级差异：fastQuery, snapshotUrls；组级差异：actionMaximumKey
-- [跨规则组] 刺猬猫阅读 (com.kuangxiangciweimao.novel) / 开屏广告：$.apps[262].groups[0].rules[2] ↔ $.apps[800].groups[0].rules[2]；规则级差异：exampleUrls, snapshotUrls；组级差异：
-- [跨规则组] Avmini (com.hongjing.avmini) / 全屏广告：$.apps[9].groups[1].rules[0] ↔ $.apps[806].groups[1].rules[0]；规则级差异：exampleUrls, fastQuery, name, snapshotUrls；组级差异：actionDelay, actionMaximum, activityIds, desc, fastQuery, key, matchTime, name, resetMatch
-- [跨规则组] 豆瓣 (com.douban.frodo) / 全屏广告-弹窗广告：$.apps[305].groups[5].rules[1] ↔ $.apps[806].groups[1].rules[1]；规则级差异：snapshotUrls；组级差异：actionDelay, actionMaximum, activityIds, key, matchTime, resetMatch
-- [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 通知提示-公告弹窗：$.apps[83].groups[1].rules[0] ↔ $.apps[813].groups[1].rules[0]；规则级差异：snapshotUrls；组级差异：key
-- [跨规则组] EASI (com.easi.customer) / 全屏广告：$.apps[34].groups[0].rules[0] ↔ $.apps[815].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：
-- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[822].groups[0].rules[0]；规则级差异：excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：key, priorityTime
-- [跨规则组] 刺猬猫阅读 (com.kuangxiangciweimao.novel) / 开屏广告：$.apps[262].groups[0].rules[2] ↔ $.apps[822].groups[0].rules[2]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
-- [跨规则组] 小猿搜题 (com.fenbi.android.solar) / 评价提示：$.apps[799].groups[0].rules[0] ↔ $.apps[824].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, desc, key, name
-- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[826].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
-- [跨规则组] 糖豆 (com.bokecc.dance) / 局部广告-信息流广告：$.apps[648].groups[3].rules[0] ↔ $.apps[827].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, key, matchTime, name, resetMatch
+- [跨规则组] 百度贴吧 (com.baidu.tieba) / 开屏广告：$.apps[213].groups[0].rules[1] ↔ $.apps[709].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：
+- [跨规则组] 京东读书 (com.jd.app.reader) / 开屏广告：$.apps[428].groups[0].rules[2] ↔ $.apps[709].groups[0].rules[2]；规则级差异：exampleUrls, position, snapshotUrls；组级差异：
+- [跨规则组] 微博极速版 (com.sina.weibolite) / 分段广告-信息流广告：$.apps[715].groups[0].rules[0] ↔ $.apps[716].groups[1].rules[0]；规则级差异：name, snapshotUrls；组级差异：activityIds, desc, forcedTime, key, matchRoot
+- [跨规则组] 爱其意 (com.taitedi.hdd.ayi) / 全屏广告-弹窗广告：$.apps[184].groups[1].rules[0] ↔ $.apps[739].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：key
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[1] ↔ $.apps[745].groups[1].rules[1]；规则级差异：；组级差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[2] ↔ $.apps[745].groups[1].rules[2]；规则级差异：；组级差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[1] ↔ $.apps[745].groups[2].rules[1]；规则级差异：；组级差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许网易云音乐共享整个屏幕：$.apps[745].groups[0].rules[2] ↔ $.apps[745].groups[2].rules[2]；规则级差异：；组级差异：key, name
+- [跨规则组] 系统界面 (com.android.systemui) / 功能类-自动允许USB调试：$.apps[745].groups[3].rules[1] ↔ $.apps[745].groups[4].rules[1]；规则级差异：；组级差异：desc, key, name
+- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[747].groups[0].rules[1]；规则级差异：snapshotUrls；组级差异：actionMaximumKey, fastQuery
+- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[754].groups[0].rules[1]；规则级差异：fastQuery, snapshotUrls；组级差异：actionMaximumKey, key
+- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[766].groups[10].rules[0] ↔ $.apps[766].groups[11].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
+- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[766].groups[10].rules[0] ↔ $.apps[766].groups[12].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
+- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[766].groups[10].rules[0] ↔ $.apps[766].groups[13].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
+- [跨规则组] 小红书 (com.xingin.xhs) / 功能类-自动倍速⏩x0.75⚠️五选一：$.apps[766].groups[10].rules[0] ↔ $.apps[766].groups[14].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：desc, key, name
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[780].groups[0].rules[0]；规则级差异：action, exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：priorityTime
+- [跨规则组] OmoFun (com.xifeng.fun) / 全屏广告-弹窗广告：$.apps[85].groups[0].rules[0] ↔ $.apps[789].groups[0].rules[0]；规则级差异：fastQuery, name, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, matchTime, resetMatch
+- [跨规则组] Soul (cn.soulapp.android) / 开屏广告：$.apps[114].groups[0].rules[1] ↔ $.apps[801].groups[0].rules[1]；规则级差异：fastQuery, snapshotUrls；组级差异：actionMaximumKey
+- [跨规则组] 刺猬猫阅读 (com.kuangxiangciweimao.novel) / 开屏广告：$.apps[262].groups[0].rules[2] ↔ $.apps[801].groups[0].rules[2]；规则级差异：exampleUrls, snapshotUrls；组级差异：
+- [跨规则组] Avmini (com.hongjing.avmini) / 全屏广告：$.apps[9].groups[1].rules[0] ↔ $.apps[807].groups[1].rules[0]；规则级差异：exampleUrls, fastQuery, name, snapshotUrls；组级差异：actionDelay, actionMaximum, activityIds, desc, fastQuery, key, matchTime, name, resetMatch
+- [跨规则组] 豆瓣 (com.douban.frodo) / 全屏广告-弹窗广告：$.apps[305].groups[5].rules[1] ↔ $.apps[807].groups[1].rules[1]；规则级差异：snapshotUrls；组级差异：actionDelay, actionMaximum, activityIds, key, matchTime, resetMatch
+- [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 通知提示-公告弹窗：$.apps[83].groups[1].rules[0] ↔ $.apps[814].groups[1].rules[0]；规则级差异：snapshotUrls；组级差异：key
+- [跨规则组] EASI (com.easi.customer) / 全屏广告：$.apps[34].groups[0].rules[0] ↔ $.apps[816].groups[0].rules[0]；规则级差异：snapshotUrls；组级差异：
+- [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[823].groups[0].rules[0]；规则级差异：excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：key, priorityTime
+- [跨规则组] 刺猬猫阅读 (com.kuangxiangciweimao.novel) / 开屏广告：$.apps[262].groups[0].rules[2] ↔ $.apps[823].groups[0].rules[2]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：fastQuery
+- [跨规则组] 小猿搜题 (com.fenbi.android.solar) / 评价提示：$.apps[800].groups[0].rules[0] ↔ $.apps[825].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, desc, key, name
+- [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[207].groups[0].rules[0] ↔ $.apps[827].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
+- [跨规则组] 糖豆 (com.bokecc.dance) / 局部广告-信息流广告：$.apps[649].groups[3].rules[0] ↔ $.apps[828].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, key, matchTime, name, resetMatch
 …另有 39 项未展开
 
 ## 行为等价审查与安全结论
