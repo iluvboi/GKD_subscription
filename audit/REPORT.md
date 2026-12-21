@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-20T03:48:02.256Z
-- 上游订阅 ID/版本：667 / v667
+- 检查时间：2026-12-21T04:08:54.909Z
+- 上游订阅 ID/版本：667 / v668
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 27 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 28 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -21,8 +21,8 @@
 | 指标 | 上游 | 清理版 |
 |---|---:|---:|
 | 应用数 | 1026 | 1008 |
-| 规则组 | 2559 | 2501 |
-| 规则总数 | 4063 | 3962 |
+| 规则组 | 2561 | 2501 |
+| 规则总数 | 4070 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -32,10 +32,10 @@
 
 规则组优先按应用包名 + group.key 匹配；没有 key 时退回应用包名 + group.name。数组索引仅用于定位，不作为身份。这样可避免新增应用或规则组导致后续索引整体偏移而产生误报。
 
-- 上游有、清理版缺失的规则组：58
+- 上游有、清理版缺失的规则组：60
 - 清理版额外规则组：0
-- 规则组元数据变化：31
-- 存在规则内容变化的匹配组：50
+- 规则组元数据变化：37
+- 存在规则内容变化的匹配组：56
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -93,10 +93,13 @@
 - 上游新增规则组：支付宝 (com.eg.android.AlipayGphone) / 全屏广告-学生模式体验提示（app:com.eg.android.AlipayGphone|key:36，2 条规则）
 - 上游新增规则组：中国移动 (com.greenpoint.android.mc10086.activity) / 全屏广告-卡券兑换成功弹窗（app:com.greenpoint.android.mc10086.activity|key:3，1 条规则）
 - 上游新增规则组：Choice数据 (com.eastmoney.android.choice) / 权限提示-通知权限（app:com.eastmoney.android.choice|key:1，1 条规则）
+- 上游新增规则组：Google Play 商店 (com.android.vending) / 功能类-[仍要安装]可能有害的应用（app:com.android.vending|key:8，2 条规则）
 - 上游新增规则组：QQ邮箱 (com.tencent.androidqqmail) / 开屏广告（app:com.tencent.androidqqmail|key:-1，5 条规则）
 - 上游新增规则组：UU远程 (com.netease.uuremote) / 更新提示（app:com.netease.uuremote|key:2，1 条规则）
 - 上游新增规则组：VIVO服务 (com.vivo.daemonService) / 功能类-自动关闭温度过低提示（app:com.vivo.daemonService|key:1，1 条规则）
+- 上游新增规则组：X(推特) (com.twitter.android) / 分段广告-主页信息流推广帖子（app:com.twitter.android|key:16，3 条规则）
 - 规则组配置变化：GitHub (com.github.android) / 功能类-自动批准授权验证；字段：fastQuery
+- 规则组配置变化：Gmail (com.google.android.gm) / 局部广告-首页卡片；字段：desc
 - 规则组配置变化：QQ (com.tencent.mobileqq) / 局部广告；字段：fastQuery
 - 规则组配置变化：QQ (com.tencent.mobileqq) / 分段广告；字段：activityIds
 - 规则组配置变化：YouTube (com.google.android.youtube) / 局部广告；字段：activityIds, fastQuery
@@ -110,15 +113,19 @@
 - 规则组配置变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；字段：actionCd, desc, fastQuery
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 功能类-[上滑]继续看短剧；字段：desc
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；字段：actionMaximumKey, desc
+- 规则组配置变化：华为应用市场 (com.huawei.appmarket) / 功能类-自动安装应用；字段：desc
 - 规则组配置变化：京东 (com.jingdong.app.mall) / 局部广告-悬浮广告；字段：activityIds, desc
 - 规则组配置变化：快对AI (com.kuaiduizuoye.scan) / 分段广告；字段：activityIds
 - 规则组配置变化：快手极速版 (com.kuaishou.nebula) / 全屏广告；字段：activityIds, name
 - 规则组配置变化：拼多多 (com.xunmeng.pinduoduo) / 功能类-多多视频每日自动签到；字段：desc
+- 规则组配置变化：汽水音乐 (com.luna.music) / 功能类-全自动看广告领VIP；字段：desc
 - 规则组配置变化：网易有道词典 (com.youdao.dict) / 功能类-点击[显示释义]；字段：activityIds, name
+- 规则组配置变化：微博 (com.sina.weibo) / 权限提示-通知权限；字段：desc, fastQuery
 - 规则组配置变化：微信 (com.tencent.mm) / 功能类-网页版文件传输助手扫码自动授权；字段：actionMaximum, desc, fastQuery, matchTime
 - 规则组配置变化：系统升级(VIVO) (com.bbk.updater) / 更新提示；字段：desc, name
 - 规则组配置变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；字段：forcedTime
 - 规则组配置变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；字段：activityIds
+- 规则组配置变化：小黑盒 (com.max.xiaoheihe) / 功能类-签到成功弹窗；字段：matchTime
 - 规则组配置变化：小红书 (com.xingin.xhs) / 权限提示-通知权限；字段：activityIds
 - 规则组配置变化：小米商城 (com.xiaomi.shop) / 全屏广告-弹窗广告；字段：actionMaximum, matchTime, resetMatch
 - 规则组配置变化：携程旅行 (ctrip.android.view) / 全屏广告-弹窗广告；字段：desc
@@ -126,10 +133,13 @@
 - 规则组配置变化：一个木函 (com.One.WoodenLetter) / 评价提示；字段：desc
 - 规则组配置变化：WiFi万能钥匙 (com.snda.wifilocating) / 局部广告-右侧悬浮广告；字段：name
 - 规则组配置变化：WiFi万能钥匙 (com.snda.wifilocating) / 局部广告；字段：name
+- 规则组配置变化：X(推特) (com.twitter.android) / 分段广告-主页信息流广告；字段：desc
 - 规则组配置变化：全局规则 / 开屏广告-全局；字段：apps
+- 规则变化：Chrome (com.android.chrome) / 功能类-文件可能有害-点击[仍然下载]；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：GitHub (com.github.android) / 功能类-自动批准授权验证；key=0 字段变化[matchRoot, matches, name]；无 key 规则可能修改，字段变化[matches, name]
+- 规则变化：Gmail (com.google.android.gm) / 局部广告-首页卡片；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：JavDB (xxx.pornhub.fuck) / 通知提示-公告弹窗；无 key 规则可能修改，字段变化[activityIds, exampleUrls, matches, snapshotUrls]
-- 规则变化：QQ (com.tencent.mobileqq) / 局部广告；key=0 字段变化[fastQuery]；key=1 字段变化[fastQuery]；key=2 字段变化[fastQuery]；key=3 字段变化[fastQuery]；key=4 字段变化[actionDelay, activityIds, exampleUrls, matches, snapshotUrls]；上游独有：key=5; key=6
+- 规则变化：QQ (com.tencent.mobileqq) / 局部广告；key=0 字段变化[fastQuery]；key=1 字段变化[fastQuery]；key=2 字段变化[fastQuery]；key=3 字段变化[fastQuery]；key=4 字段变化[actionDelay, activityIds, exampleUrls, matches, snapshotUrls]；上游独有：key=5; key=6; key=7
 - 规则变化：QQ (com.tencent.mobileqq) / 分段广告；key=0 字段变化[snapshotUrls]；key=50 字段变化[snapshotUrls]；key=100 字段变化[snapshotUrls]
 - 规则变化：YouTube (com.google.android.youtube) / 全屏广告-会员广告；key=0 字段变化[matches, snapshotUrls]
 - 规则变化：YouTube (com.google.android.youtube) / 局部广告；上游独有：key=0; key=1；清理版独有：(无 key/name)
@@ -149,6 +159,7 @@
 - 规则变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；上游独有：key=1 / name=①[展开]点评; key=2 / name=②[展开]评论/回复; key=3 / name=③剧评详情-点击[展开n条回复]; key=4 / name=③点击[更多]展开长剧评；清理版独有：(无 key/name)
 - 规则变化：红果免费短剧 (com.phoenix.read) / 功能类-[上滑]继续看短剧；key=2 字段变化[matches, snapshotUrls]
 - 规则变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；上游独有：key=0; key=1；清理版独有：(无 key/name)
+- 规则变化：华为应用市场 (com.huawei.appmarket) / 功能类-自动安装应用；key=0 字段变化[name]；key=1 字段变化[exampleUrls, matches, name, preKeys, snapshotUrls]；上游独有：key=20 / name=②点击[继续安装/仍然安装]; key=30 / name=③点击[完成]；清理版独有：key=2
 - 规则变化：京东 (com.jingdong.app.mall) / 局部广告-悬浮广告；key=0 字段变化[activityIds, excludeSnapshotUrls, matches, snapshotUrls]；清理版独有：key=1; key=2
 - 规则变化：京东 (com.jingdong.app.mall) / 权限提示-通知权限；key=0 字段变化[activityIds, matches, snapshotUrls]；key=1 字段变化[activityIds, matches, snapshotUrls]；上游独有：key=2
 - 规则变化：快对AI (com.kuaiduizuoye.scan) / 分段广告；key=1 字段变化[matches, snapshotUrls]；key=20 字段变化[snapshotUrls]
@@ -156,12 +167,15 @@
 - 规则变化：慢慢买 (com.manmanbuy.bijia) / 全屏广告-弹窗广告；无 key 规则可能修改，字段变化[excludeSnapshotUrls, matches]
 - 规则变化：拼多多 (com.xunmeng.pinduoduo) / 功能类-多多视频每日自动签到；key=0 字段变化[exampleUrls, name]；key=1 字段变化[exampleUrls, matches, name, snapshotUrls]
 - 规则变化：汽水音乐 (com.luna.music) / 全屏广告-VIP弹窗；key=3 字段变化[anyMatches, matches]
+- 规则变化：汽水音乐 (com.luna.music) / 功能类-全自动看广告领VIP；key=42 字段变化[position, snapshotUrls]；key=43 字段变化[position, snapshotUrls]
 - 规则变化：淘宝 (com.taobao.taobao) / 全屏广告-弹窗广告；key=1 字段变化[matches, snapshotUrls]；key=4 字段变化[activityIds, snapshotUrls]；上游独有：key=6
 - 规则变化：腾讯文档 (com.tencent.docs) / 开屏广告；key=0 字段变化[matches, snapshotUrls]
 - 规则变化：网易有道词典 (com.youdao.dict) / 功能类-点击[显示释义]；无 key 规则可能修改，字段变化[activityIds, exampleUrls]
+- 规则变化：微博 (com.sina.weibo) / 权限提示-通知权限；key=0 字段变化[exampleUrls, fastQuery, matches, snapshotUrls]
 - 规则变化：微信 (com.tencent.mm) / 功能类-网页版文件传输助手扫码自动授权；无 key 规则可能修改，字段变化[actionMaximum, activityIds, exampleUrls, fastQuery, matchTime, snapshotUrls]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 分段广告-信息流广告；key=2 字段变化[excludeSnapshotUrls, matches]；key=20 字段变化[forcedTime, matchRoot, matches]
 - 规则变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；上游独有：key=0 / name=直接; key=1 / name=反射法；清理版独有：(无 key/name)
+- 规则变化：小黑盒 (com.max.xiaoheihe) / 功能类-签到成功弹窗；无 key 规则可能修改，字段变化[snapshotUrls]
 - 规则变化：小红书 (com.xingin.xhs) / 权限提示-通知权限；key=0 字段变化[activityIds, exampleUrls, name, snapshotUrls]；key=1 字段变化[exampleUrls, name]；上游独有：key=2 / name=全屏弹窗2
 - 规则变化：小米商城 (com.xiaomi.shop) / 全屏广告-弹窗广告；key=0 字段变化[actionMaximum, matchTime, resetMatch]；key=1 字段变化[actionMaximum, matchTime, resetMatch]；上游独有：key=2; key=3
 - 规则变化：携程旅行 (ctrip.android.view) / 全屏广告-弹窗广告；key=0 字段变化[activityIds, exampleUrls, matches, snapshotUrls]；清理版独有：key=1; key=2
