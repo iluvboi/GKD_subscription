@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-24T04:59:57.566Z
-- 上游订阅 ID/版本：667 / v669
+- 检查时间：2026-12-25T04:47:41.356Z
+- 上游订阅 ID/版本：667 / v670
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 29 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 30 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -21,8 +21,8 @@
 | 指标 | 上游 | 清理版 |
 |---|---:|---:|
 | 应用数 | 1026 | 1008 |
-| 规则组 | 2562 | 2501 |
-| 规则总数 | 4074 | 3962 |
+| 规则组 | 2567 | 2501 |
+| 规则总数 | 4082 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -32,10 +32,10 @@
 
 规则组优先按应用包名 + group.key 匹配；没有 key 时退回应用包名 + group.name。数组索引仅用于定位，不作为身份。这样可避免新增应用或规则组导致后续索引整体偏移而产生误报。
 
-- 上游有、清理版缺失的规则组：61
+- 上游有、清理版缺失的规则组：66
 - 清理版额外规则组：0
-- 规则组元数据变化：39
-- 存在规则内容变化的匹配组：59
+- 规则组元数据变化：40
+- 存在规则内容变化的匹配组：61
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -66,6 +66,11 @@
 - 上游新增规则组：飞常准业内版 (com.feeyo.vz.pro.cdm) / 开屏广告（app:com.feeyo.vz.pro.cdm|key:1，3 条规则）
 - 上游新增规则组：粉笔四六级 (com.fenbi.android.yingyu) / 功能类-每日自动[打卡]（app:com.fenbi.android.yingyu|key:1，1 条规则）
 - 上游新增规则组：红果免费漫剧 (com.kylin.read) / 功能类-[上滑]继续观看剧集（app:com.kylin.read|key:1，1 条规则）
+- 上游新增规则组：华为阅读 (com.huawei.hwread.dz) / 分段广告-阅读页面广告（app:com.huawei.hwread.dz|key:2，2 条规则）
+- 上游新增规则组：华为阅读 (com.huawei.hwread.dz) / 全屏广告（app:com.huawei.hwread.dz|key:3，1 条规则）
+- 上游新增规则组：华为阅读 (com.huawei.hwread.dz) / 全屏广告-会员弹窗（app:com.huawei.hwread.dz|key:4，1 条规则）
+- 上游新增规则组：华为阅读 (com.huawei.hwread.dz) / 局部广告-右侧小悬浮窗（app:com.huawei.hwread.dz|key:5，1 条规则）
+- 上游新增规则组：华为主题 (com.huawei.android.thememanager) / 功能类-禁止添加桌面小组件（app:com.huawei.android.thememanager|key:10，1 条规则）
 - 上游新增规则组：京东 (com.jingdong.app.mall) / 功能类-自动进入[快速验证]（app:com.jingdong.app.mall|key:18，1 条规则）
 - 上游新增规则组：快对AI (com.kuaiduizuoye.scan) / 局部广告-讲解视频浮窗（app:com.kuaiduizuoye.scan|key:2，1 条规则）
 - 上游新增规则组：快手极速版 (com.kuaishou.nebula) / 功能类-[上滑]继续看短剧（app:com.kuaishou.nebula|key:11，1 条规则）
@@ -134,6 +139,7 @@
 - 规则组配置变化：携程旅行 (ctrip.android.view) / 全屏广告-弹窗广告；字段：desc
 - 规则组配置变化：雪球 (com.xueqiu.android) / 全屏广告；字段：actionMaximum, fastQuery, matchTime, resetMatch
 - 规则组配置变化：一个木函 (com.One.WoodenLetter) / 评价提示；字段：desc
+- 规则组配置变化：移动爱家 (com.cmri.universalapp) / 全屏广告-弹窗广告；字段：activityIds
 - 规则组配置变化：WiFi万能钥匙 (com.snda.wifilocating) / 局部广告-右侧悬浮广告；字段：name
 - 规则组配置变化：WiFi万能钥匙 (com.snda.wifilocating) / 局部广告；字段：name
 - 规则组配置变化：X(推特) (com.twitter.android) / 分段广告-主页信息流广告；字段：desc
@@ -151,6 +157,7 @@
 - 规则变化：安小家 (cn.luowice.anxiaojia) / 局部广告；key=3 字段变化[matches, snapshotUrls]
 - 规则变化：百度贴吧 (com.baidu.tieba) / 分段广告-信息流广告；key=50 字段变化[matches, snapshotUrls]
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 全屏广告-会员弹窗；key=4 字段变化[activityIds, exampleUrls, excludeSnapshotUrls, matches, snapshotUrls]；上游独有：key=3
+- 规则变化：哔哩哔哩 (tv.danmaku.bili) / 分段广告-视频详情页下方推广；key=50 字段变化[matches, snapshotUrls]
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；上游独有：key=0; key=1；清理版独有：(无 key/name)
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；上游独有：key=0 / name=①点击[展开]; key=1 / name=②坐标点击[展开]；清理版独有：(无 key/name)
 - 规则变化：菜鸟 (com.cainiao.wireless) / 全屏广告-弹窗广告；上游独有：key=9
@@ -189,6 +196,7 @@
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-评论区广告；无 key 规则可能修改，字段变化[exampleUrls, matches, snapshotUrls]
 - 规则变化：雪球 (com.xueqiu.android) / 全屏广告；上游独有：key=0 / name=首页; key=1 / name=小雪理财课；清理版独有：(无 key/name)
 - 规则变化：一个木函 (com.One.WoodenLetter) / 评价提示；key=1 字段变化[exampleUrls, matches, snapshotUrls]
+- 规则变化：移动爱家 (com.cmri.universalapp) / 全屏广告-弹窗广告；上游独有：key=0 / name=点击1次[7天内不再展示]; key=1; key=2；清理版独有：(无 key/name)
 - 规则变化：运动世界 (com.zjwh.android_wh_physicalfitness) / 全屏广告-弹窗广告；key=13 字段变化[matches, snapshotUrls]
 - 规则变化：WiFi万能钥匙 (com.snda.wifilocating) / 全屏广告-弹窗广告；key=2 字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：WiFi万能钥匙 (com.snda.wifilocating) / 局部广告-右侧悬浮广告；key=0 字段变化[activityIds, snapshotUrls]
