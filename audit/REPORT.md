@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-25T04:47:41.356Z
-- 上游订阅 ID/版本：667 / v670
+- 检查时间：2026-12-26T04:44:16.286Z
+- 上游订阅 ID/版本：667 / v671
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 30 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 31 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -26,7 +26,7 @@
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
-| 跨组选择器条件相同候选 | 159 | 155 |
+| 跨组选择器条件相同候选 | 158 | 155 |
 
 ## 规则组与规则级差异（按稳定身份匹配）
 
@@ -34,8 +34,8 @@
 
 - 上游有、清理版缺失的规则组：66
 - 清理版额外规则组：0
-- 规则组元数据变化：40
-- 存在规则内容变化的匹配组：61
+- 规则组元数据变化：42
+- 存在规则内容变化的匹配组：65
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
@@ -113,10 +113,12 @@
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-安装来源不可信；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-无视风险继续安装；字段：enable
 - 规则组配置变化：(小米)应用包管理组件 (com.miui.packageinstaller) / 功能类-自动勾选[已了解此应用存在风险]；字段：enable
+- 规则组配置变化：安全服务/小米手机管家 (com.miui.securitycenter) / 功能类-应用信息页-自启动提示；字段：activityIds, desc, fastQuery
 - 规则组配置变化：百度贴吧 (com.baidu.tieba) / 分段广告-信息流广告；字段：activityIds
 - 规则组配置变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开更多评论]；字段：activityIds, desc, fastQuery, name
 - 规则组配置变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；字段：activityIds, fastQuery, name
 - 规则组配置变化：大麦 (cn.damai) / 开屏广告；字段：desc
+- 规则组配置变化：钉钉 (com.alibaba.android.rimet) / 功能类-自动点击原图；字段：resetMatch
 - 规则组配置变化：番茄免费小说 (com.dragon.read) / 功能类-自动[展开更多]评论；字段：actionCd, desc, fastQuery
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 功能类-[上滑]继续看短剧；字段：desc
 - 规则组配置变化：红果免费短剧 (com.phoenix.read) / 权限提示-通知权限；字段：actionMaximumKey, desc
@@ -144,6 +146,7 @@
 - 规则组配置变化：WiFi万能钥匙 (com.snda.wifilocating) / 局部广告；字段：name
 - 规则组配置变化：X(推特) (com.twitter.android) / 分段广告-主页信息流广告；字段：desc
 - 规则组配置变化：全局规则 / 开屏广告-全局；字段：apps
+- 规则变化：AppShare (info.muge.appshare) / 开屏广告；key=0 字段变化[matches, snapshotUrls]
 - 规则变化：AppShare (info.muge.appshare) / 功能类-自动签到；key=0 字段变化[fastQuery]；key=1 字段变化[excludeSnapshotUrls, matches, snapshotUrls]；上游独有：key=20; key=21；清理版独有：(无 key/name)
 - 规则变化：Chrome (com.android.chrome) / 功能类-文件可能有害-点击[仍然下载]；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：GitHub (com.github.android) / 功能类-自动批准授权验证；key=0 字段变化[matchRoot, matches, name]；无 key 规则可能修改，字段变化[matches, name]
@@ -153,6 +156,7 @@
 - 规则变化：QQ (com.tencent.mobileqq) / 分段广告；key=0 字段变化[snapshotUrls]；key=50 字段变化[snapshotUrls]；key=100 字段变化[snapshotUrls]
 - 规则变化：YouTube (com.google.android.youtube) / 全屏广告-会员广告；key=0 字段变化[matches, snapshotUrls]
 - 规则变化：YouTube (com.google.android.youtube) / 局部广告；上游独有：key=0; key=1；清理版独有：(无 key/name)
+- 规则变化：安全服务/小米手机管家 (com.miui.securitycenter) / 功能类-应用信息页-自启动提示；key=0 字段变化[action, activityIds, fastQuery, matches, snapshotUrls]；清理版独有：key=1
 - 规则变化：安小家 (cn.luowice.anxiaojia) / 全屏广告-弹窗广告；上游独有：key=14
 - 规则变化：安小家 (cn.luowice.anxiaojia) / 局部广告；key=3 字段变化[matches, snapshotUrls]
 - 规则变化：百度贴吧 (com.baidu.tieba) / 分段广告-信息流广告；key=50 字段变化[matches, snapshotUrls]
@@ -162,6 +166,7 @@
 - 规则变化：哔哩哔哩 (tv.danmaku.bili) / 功能类-自动[展开]长评论；上游独有：key=0 / name=①点击[展开]; key=1 / name=②坐标点击[展开]；清理版独有：(无 key/name)
 - 规则变化：菜鸟 (com.cainiao.wireless) / 全屏广告-弹窗广告；上游独有：key=9
 - 规则变化：车来了 (com.ygkj.chelaile.standard) / 局部广告-卡片广告；key=0 字段变化[activityIds, snapshotUrls]
+- 规则变化：钉钉 (com.alibaba.android.rimet) / 功能类-自动点击原图；key=0 字段变化[matches]；上游独有：key=1
 - 规则变化：抖省省 (com.ss.android.ugc.lifeservices) / 功能类-自动[放弃支付]；无 key 规则可能修改，字段变化[activityIds, snapshotUrls]
 - 规则变化：抖音 (com.ss.android.ugc.aweme) / 权限提示-通知权限；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：抖音 (com.ss.android.ugc.aweme) / 全屏广告-小组件弹窗；无 key 规则可能修改，字段变化[snapshotUrls]
@@ -190,6 +195,7 @@
 - 规则变化：闲鱼 (com.taobao.idlefish) / 功能类-自动点击[查看原图]；上游独有：key=0 / name=直接; key=1 / name=反射法；清理版独有：(无 key/name)
 - 规则变化：小黑盒 (com.max.xiaoheihe) / 功能类-签到成功弹窗；无 key 规则可能修改，字段变化[snapshotUrls]
 - 规则变化：小红书 (com.xingin.xhs) / 权限提示-通知权限；key=0 字段变化[activityIds, exampleUrls, name, snapshotUrls]；key=1 字段变化[exampleUrls, name]；上游独有：key=2 / name=全屏弹窗2
+- 规则变化：小红书 (com.xingin.xhs) / 更新提示；key=1 字段变化[matches, snapshotUrls]
 - 规则变化：小米商城 (com.xiaomi.shop) / 全屏广告-弹窗广告；key=0 字段变化[actionMaximum, matchTime, resetMatch]；key=1 字段变化[actionMaximum, matchTime, resetMatch]；上游独有：key=2; key=3
 - 规则变化：携程旅行 (ctrip.android.view) / 全屏广告-弹窗广告；key=0 字段变化[activityIds, exampleUrls, matches, snapshotUrls]；清理版独有：key=1; key=2
 - 规则变化：雪球 (com.xueqiu.android) / 局部广告-信息流广告；无 key 规则可能修改，字段变化[activityIds, exampleUrls, snapshotUrls]
@@ -238,15 +244,15 @@
 
 比较字段：matches, anyMatches, allMatches, noneMatches, excludeMatches, activityIds, matchTime, preKeys, key。签名相同仅表示这些字段的值相同，不代表动作、规则组或实际 UI 行为相同。
 
-- 上游选择器候选总数：160
+- 上游选择器候选总数：159
 - 同一应用包名内候选：24
 - 不同应用包名之间候选：135
 - 同一规则组内候选：1
-- 跨规则组候选：159
+- 跨规则组候选：158
 
 ### 候选对中的规则级上下文差异字段（出现次数）
 
-- snapshotUrls：145
+- snapshotUrls：144
 - exampleUrls：78
 - fastQuery：39
 - excludeSnapshotUrls：24
@@ -262,22 +268,19 @@
 
 ### 候选对中的规则组级上下文差异字段（出现次数）
 
-- key：103
-- name：57
-- desc：43
+- key：102
+- name：56
+- desc：42
 - fastQuery：41
 - activityIds：31
 - priorityTime：28
-- actionMaximum：22
+- actionMaximum：21
 - resetMatch：16
 - matchTime：15
 - actionMaximumKey：13
 - matchRoot：3
-- forcedTime：3
+- forcedTime：2
 - actionDelay：2
-- actionCdKey：1
-- apps：1
-- disableIfAppGroupMatch：1
 
 - [跨规则组] OMOFUN (com.cyl.musiccy.ou) / 开屏广告：$.apps[84].groups[0].rules[1] ↔ $.apps[85].groups[0].rules[1]；规则级差异：；组级差异：fastQuery
 - [跨规则组] Blued X (com.danlan.xiaolan) / 开屏广告：$.apps[14].groups[0].rules[0] ↔ $.apps[115].groups[0].rules[0]；规则级差异：action, fastQuery, snapshotUrls；组级差异：actionMaximumKey, fastQuery, key, priorityTime
@@ -399,7 +402,7 @@
 - [跨规则组] 小猿搜题 (com.fenbi.android.solar) / 评价提示：$.apps[801].groups[0].rules[0] ↔ $.apps[826].groups[0].rules[0]；规则级差异：exampleUrls, snapshotUrls；组级差异：activityIds, desc, key, name
 - [跨规则组] 百词斩 (com.jiongji.andriod.card) / 开屏广告：$.apps[208].groups[0].rules[0] ↔ $.apps[828].groups[0].rules[0]；规则级差异：exampleUrls, excludeActivityIds, excludeSnapshotUrls, snapshotUrls；组级差异：
 - [跨规则组] 糖豆 (com.bokecc.dance) / 局部广告-信息流广告：$.apps[650].groups[3].rules[0] ↔ $.apps[829].groups[0].rules[0]；规则级差异：exampleUrls, fastQuery, snapshotUrls；组级差异：actionMaximum, desc, fastQuery, key, matchTime, name, resetMatch
-…另有 40 项未展开
+…另有 39 项未展开
 
 ## 行为等价审查与安全结论
 
