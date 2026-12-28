@@ -1,10 +1,10 @@
 # GKD 规则审计报告
 
-- 检查时间：2026-12-27T04:31:00.164Z
-- 上游订阅 ID/版本：667 / v671
+- 检查时间：2026-12-28T04:56:03.227Z
+- 上游订阅 ID/版本：667 / v672
 - 清理版订阅 ID/版本：667 / v640
 - 上游候选文件：/tmp/upstream-candidate.json5
-- 注意：清理版版本落后上游 31 个版本；按要求不自动覆盖。
+- 注意：清理版版本落后上游 32 个版本；按要求不自动覆盖。
 - 比较结果：上游与清理版存在差异
 - 更新策略：校验通过后才写入 upstream.json5；绝不自动覆盖 gkd.json5。
 
@@ -21,8 +21,8 @@
 | 指标 | 上游 | 清理版 |
 |---|---:|---:|
 | 应用数 | 1026 | 1008 |
-| 规则组 | 2567 | 2501 |
-| 规则总数 | 4082 | 3962 |
+| 规则组 | 2568 | 2501 |
+| 规则总数 | 4083 | 3962 |
 | 同组完全重复对象候选 | 0 | 0 |
 | 跨组完全重复对象候选 | 23 | 22 |
 | 同组选择器条件相同候选 | 1 | 1 |
@@ -32,14 +32,15 @@
 
 规则组优先按应用包名 + group.key 匹配；没有 key 时退回应用包名 + group.name。数组索引仅用于定位，不作为身份。这样可避免新增应用或规则组导致后续索引整体偏移而产生误报。
 
-- 上游有、清理版缺失的规则组：66
+- 上游有、清理版缺失的规则组：67
 - 清理版额外规则组：0
-- 规则组元数据变化：42
+- 规则组元数据变化：43
 - 存在规则内容变化的匹配组：65
 - 身份冲突、无法安全配对的组：0
 
 - 上游新增规则组：AIPro (dulang.chatai.can) / 通知提示-公告通知（app:dulang.chatai.can|key:1，1 条规则）
 - 上游新增规则组：Breezy Weather (org.breezyweather) / 功能类-打开app自动点击[体感温度]（app:org.breezyweather|key:1，1 条规则）
+- 上游新增规则组：Chrome (com.android.chrome) / 功能类-下载-自动确认（app:com.android.chrome|key:2，1 条规则）
 - 上游新增规则组：JavDB (xxx.pornhub.fuck) / 更新提示（app:xxx.pornhub.fuck|key:2，1 条规则）
 - 上游新增规则组：Luna (com.mt.luna) / 功能类-自动确认下载（app:com.mt.luna|key:1，1 条规则）
 - 上游新增规则组：QQ (com.tencent.mobileqq) / 局部广告-可能想认识的人（app:com.tencent.mobileqq|key:25，1 条规则）
@@ -105,6 +106,7 @@
 - 上游新增规则组：VIVO服务 (com.vivo.daemonService) / 功能类-自动关闭温度过低提示（app:com.vivo.daemonService|key:1，1 条规则）
 - 上游新增规则组：X(推特) (com.twitter.android) / 分段广告-主页信息流推广帖子（app:com.twitter.android|key:16，3 条规则）
 - 规则组配置变化：AppShare (info.muge.appshare) / 功能类-自动签到；字段：desc, fastQuery
+- 规则组配置变化：Chrome (com.android.chrome) / 功能类-文件可能有害-点击[仍然下载]；字段：actionCd, actionDelay, activityIds, fastQuery
 - 规则组配置变化：GitHub (com.github.android) / 功能类-自动批准授权验证；字段：fastQuery
 - 规则组配置变化：Gmail (com.google.android.gm) / 局部广告-首页卡片；字段：desc
 - 规则组配置变化：QQ (com.tencent.mobileqq) / 局部广告；字段：fastQuery
@@ -148,7 +150,7 @@
 - 规则组配置变化：全局规则 / 开屏广告-全局；字段：apps
 - 规则变化：AppShare (info.muge.appshare) / 开屏广告；key=0 字段变化[matches, snapshotUrls]
 - 规则变化：AppShare (info.muge.appshare) / 功能类-自动签到；key=0 字段变化[fastQuery]；key=1 字段变化[excludeSnapshotUrls, matches, snapshotUrls]；上游独有：key=20; key=21；清理版独有：(无 key/name)
-- 规则变化：Chrome (com.android.chrome) / 功能类-文件可能有害-点击[仍然下载]；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
+- 规则变化：Chrome (com.android.chrome) / 功能类-文件可能有害-点击[仍然下载]；无 key 规则可能修改，字段变化[activityIds, fastQuery, matches, snapshotUrls]
 - 规则变化：GitHub (com.github.android) / 功能类-自动批准授权验证；key=0 字段变化[matchRoot, matches, name]；无 key 规则可能修改，字段变化[matches, name]
 - 规则变化：Gmail (com.google.android.gm) / 局部广告-首页卡片；无 key 规则可能修改，字段变化[activityIds, matches, snapshotUrls]
 - 规则变化：JavDB (xxx.pornhub.fuck) / 通知提示-公告弹窗；无 key 规则可能修改，字段变化[activityIds, exampleUrls, matches, snapshotUrls]
